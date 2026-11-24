@@ -1,0 +1,1566 @@
+{
+ "app_settings": {
+  "checkin_xp": 20,
+  "checkin_coins": 5,
+  "level_base": 100,
+  "levelup_coins": 10,
+  "start_coins": 50
+ },
+ "streak_levels": [
+  {
+   "id": 1,
+   "days": 1,
+   "name_en": "Starter",
+   "name_ar": "مبتدئ"
+  },
+  {
+   "id": 2,
+   "days": 3,
+   "name_en": "Beginner",
+   "name_ar": "متعلّم"
+  },
+  {
+   "id": 3,
+   "days": 7,
+   "name_en": "Intermediate",
+   "name_ar": "متوسط"
+  },
+  {
+   "id": 4,
+   "days": 15,
+   "name_en": "Advanced",
+   "name_ar": "متقدّم"
+  },
+  {
+   "id": 5,
+   "days": 30,
+   "name_en": "Pro",
+   "name_ar": "محترف"
+  },
+  {
+   "id": 6,
+   "days": 60,
+   "name_en": "Legend",
+   "name_ar": "أسطورة"
+  },
+  {
+   "id": 7,
+   "days": 90,
+   "name_en": "Master",
+   "name_ar": "بارع"
+  },
+  {
+   "id": 8,
+   "days": 120,
+   "name_en": "Elite",
+   "name_ar": "نخبة"
+  },
+  {
+   "id": 9,
+   "days": 180,
+   "name_en": "Champion",
+   "name_ar": "بطل"
+  },
+  {
+   "id": 10,
+   "days": 365,
+   "name_en": "Unstoppable",
+   "name_ar": "لا يُقهر"
+  }
+ ],
+ "challenges": [
+  {
+   "id": 1,
+   "category": "physical",
+   "frequency": "daily",
+   "difficulty": "easy",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Stretch for 5 minutes",
+   "title_ar": "تمدد لمدة 5 دقائق",
+   "description_en": "Loosen up your body with gentle stretching.",
+   "description_ar": "حرّك جسمك بتمارين تمدد خفيفة.",
+   "xp_reward": 10,
+   "coin_reward": 3,
+   "is_active": true
+  },
+  {
+   "id": 2,
+   "category": "physical",
+   "frequency": "daily",
+   "difficulty": "easy",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Spend time away from the screen",
+   "title_ar": "ابتعد عن الشاشة",
+   "description_en": "Put your phone down for 30 minutes.",
+   "description_ar": "ضع هاتفك جانبًا لمدة 30 دقيقة.",
+   "xp_reward": 10,
+   "coin_reward": 3,
+   "is_active": true
+  },
+  {
+   "id": 3,
+   "category": "physical",
+   "frequency": "daily",
+   "difficulty": "medium",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Walk for 15 minutes",
+   "title_ar": "امشِ 15 دقيقة",
+   "description_en": "Take a walk outside at a comfortable pace.",
+   "description_ar": "امشِ في الخارج بوتيرة مريحة.",
+   "xp_reward": 20,
+   "coin_reward": 6,
+   "is_active": true
+  },
+  {
+   "id": 4,
+   "category": "physical",
+   "frequency": "daily",
+   "difficulty": "medium",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Do 10 push-ups",
+   "title_ar": "أدّ 10 تمارين ضغط",
+   "description_en": "Do what you can comfortably; adapt to your ability.",
+   "description_ar": "افعل ما تستطيع بارتياح وبما يناسب قدرتك.",
+   "xp_reward": 20,
+   "coin_reward": 6,
+   "is_active": true
+  },
+  {
+   "id": 5,
+   "category": "physical",
+   "frequency": "daily",
+   "difficulty": "hard",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Complete a short workout",
+   "title_ar": "أكمل تمرينًا قصيرًا",
+   "description_en": "20-30 minutes of any exercise you enjoy.",
+   "description_ar": "20-30 دقيقة من أي تمرين تحبه.",
+   "xp_reward": 35,
+   "coin_reward": 12,
+   "is_active": true
+  },
+  {
+   "id": 6,
+   "category": "mental",
+   "frequency": "daily",
+   "difficulty": "easy",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Breathing exercise",
+   "title_ar": "تمرين تنفس",
+   "description_en": "Breathe slowly for 3 minutes.",
+   "description_ar": "تنفس ببطء لمدة 3 دقائق.",
+   "xp_reward": 10,
+   "coin_reward": 3,
+   "is_active": true
+  },
+  {
+   "id": 7,
+   "category": "mental",
+   "frequency": "daily",
+   "difficulty": "easy",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Write three personal goals",
+   "title_ar": "اكتب ثلاثة أهداف شخصية",
+   "description_en": "Put your goals in words.",
+   "description_ar": "عبّر عن أهدافك بالكلمات.",
+   "xp_reward": 10,
+   "coin_reward": 3,
+   "is_active": true
+  },
+  {
+   "id": 8,
+   "category": "mental",
+   "frequency": "daily",
+   "difficulty": "medium",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Read for 10 minutes",
+   "title_ar": "اقرأ 10 دقائق",
+   "description_en": "Read a book or an article you value.",
+   "description_ar": "اقرأ كتابًا أو مقالًا يهمك.",
+   "xp_reward": 20,
+   "coin_reward": 6,
+   "is_active": true
+  },
+  {
+   "id": 9,
+   "category": "mental",
+   "frequency": "daily",
+   "difficulty": "medium",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Identify a personal trigger",
+   "title_ar": "حدّد محفزًا شخصيًا",
+   "description_en": "Notice one situation that makes urges stronger.",
+   "description_ar": "لاحظ موقفًا واحدًا يزيد من الرغبة.",
+   "xp_reward": 20,
+   "coin_reward": 6,
+   "is_active": true
+  },
+  {
+   "id": 10,
+   "category": "mental",
+   "frequency": "daily",
+   "difficulty": "hard",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Study for 45 minutes",
+   "title_ar": "ادرس 45 دقيقة",
+   "description_en": "A focused study block with no distractions.",
+   "description_ar": "جلسة دراسة مركزة بلا مشتتات.",
+   "xp_reward": 35,
+   "coin_reward": 12,
+   "is_active": true
+  },
+  {
+   "id": 11,
+   "category": "mental",
+   "frequency": "daily",
+   "difficulty": "hard",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "30 minutes without social media",
+   "title_ar": "30 دقيقة بدون وسائل التواصل",
+   "description_en": "Stay off social media for half an hour.",
+   "description_ar": "ابتعد عن وسائل التواصل نصف ساعة.",
+   "xp_reward": 35,
+   "coin_reward": 12,
+   "is_active": true
+  },
+  {
+   "id": 12,
+   "category": "soul",
+   "frequency": "daily",
+   "difficulty": "easy",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Write three things you appreciate",
+   "title_ar": "اكتب ثلاثة أشياء تقدّرها",
+   "description_en": "A short gratitude list.",
+   "description_ar": "قائمة امتنان قصيرة.",
+   "xp_reward": 10,
+   "coin_reward": 3,
+   "is_active": true
+  },
+  {
+   "id": 13,
+   "category": "soul",
+   "frequency": "daily",
+   "difficulty": "easy",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Reflect on your goals",
+   "title_ar": "تأمل في أهدافك",
+   "description_en": "Take 5 quiet minutes to think about what matters to you.",
+   "description_ar": "خذ 5 دقائق هادئة لتفكر فيما يهمك.",
+   "xp_reward": 10,
+   "coin_reward": 3,
+   "is_active": true
+  },
+  {
+   "id": 14,
+   "category": "soul",
+   "frequency": "daily",
+   "difficulty": "medium",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Perform an act of kindness",
+   "title_ar": "قم بعمل لطيف",
+   "description_en": "Do something kind for someone.",
+   "description_ar": "افعل شيئًا لطيفًا لأحدهم.",
+   "xp_reward": 20,
+   "coin_reward": 6,
+   "is_active": true
+  },
+  {
+   "id": 15,
+   "category": "soul",
+   "frequency": "daily",
+   "difficulty": "medium",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Connect with a friend or family member",
+   "title_ar": "تواصل مع صديق أو قريب",
+   "description_en": "Call or meet someone you care about.",
+   "description_ar": "اتصل أو قابل شخصًا تهتم به.",
+   "xp_reward": 20,
+   "coin_reward": 6,
+   "is_active": true
+  },
+  {
+   "id": 16,
+   "category": "soul",
+   "frequency": "daily",
+   "difficulty": "hard",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Spend an hour in nature",
+   "title_ar": "اقضِ ساعة في الطبيعة",
+   "description_en": "Walk in a park, garden or by the sea.",
+   "description_ar": "تمشَّ في حديقة أو بستان أو قرب البحر.",
+   "xp_reward": 35,
+   "coin_reward": 12,
+   "is_active": true
+  },
+  {
+   "id": 17,
+   "category": "physical",
+   "frequency": "daily",
+   "difficulty": "medium",
+   "target": 8000,
+   "unit_en": "steps",
+   "unit_ar": "خطوة",
+   "title_en": "Walk 8,000 steps",
+   "title_ar": "امشِ 8000 خطوة",
+   "description_en": "Recharge your energy with natural movement.",
+   "description_ar": "جدّد طاقتك بالحركة الطبيعية.",
+   "xp_reward": 30,
+   "coin_reward": 10,
+   "is_active": true
+  },
+  {
+   "id": 18,
+   "category": "mental",
+   "frequency": "daily",
+   "difficulty": "medium",
+   "target": 20,
+   "unit_en": "min",
+   "unit_ar": "دقيقة",
+   "title_en": "Read for 20 minutes",
+   "title_ar": "اقرأ لمدة 20 دقيقة",
+   "description_en": "Strengthen focus and build knowledge.",
+   "description_ar": "قوِّ تركيزك وزد معرفتك.",
+   "xp_reward": 25,
+   "coin_reward": 8,
+   "is_active": true
+  },
+  {
+   "id": 19,
+   "category": "soul",
+   "frequency": "daily",
+   "difficulty": "easy",
+   "target": 10,
+   "unit_en": "min",
+   "unit_ar": "دقيقة",
+   "title_en": "Spend 10 minutes reflecting",
+   "title_ar": "اقضِ 10 دقائق في التأمل",
+   "description_en": "Sit quietly and think about your day.",
+   "description_ar": "اجلس بهدوء وفكّر في يومك.",
+   "xp_reward": 20,
+   "coin_reward": 6,
+   "is_active": true
+  },
+  {
+   "id": 20,
+   "category": "physical",
+   "frequency": "daily",
+   "difficulty": "medium",
+   "target": 20,
+   "unit_en": "squats",
+   "unit_ar": "قرفصاء",
+   "title_en": "Do 20 squats",
+   "title_ar": "أدّ 20 تمرين قرفصاء",
+   "description_en": "Complete 20 controlled squats to strengthen your legs and core.",
+   "description_ar": "أكمل 20 تمرين قرفصاء لبناء وتقوية عضلات الساقين والجزء السفلي.",
+   "xp_reward": 20,
+   "coin_reward": 6,
+   "is_active": true
+  },
+  {
+   "id": 21,
+   "category": "physical",
+   "frequency": "daily",
+   "difficulty": "medium",
+   "target": 1,
+   "unit_en": "min",
+   "unit_ar": "دقيقة",
+   "title_en": "1-minute plank",
+   "title_ar": "تمرين بلانك لمدة دقيقة",
+   "description_en": "Hold a steady plank for 1 full minute to build abdominal stability.",
+   "description_ar": "اثبت في وضعية البلانك لمدة دقيقة كاملة لتعزيز ثبات وقوة عضلات الجذع.",
+   "xp_reward": 20,
+   "coin_reward": 6,
+   "is_active": true
+  },
+  {
+   "id": 22,
+   "category": "mental",
+   "frequency": "daily",
+   "difficulty": "easy",
+   "target": 2,
+   "unit_en": "min",
+   "unit_ar": "دقيقة",
+   "title_en": "Meditate for 2 minutes",
+   "title_ar": "تأمل لمدة دقيقتين",
+   "description_en": "Sit quietly, close your eyes, and focus on deep calm breaths.",
+   "description_ar": "اجلس بهدوء وأغمض عينيك وركز على أنفاسك باسترخاء لمدة دقيقتين.",
+   "xp_reward": 15,
+   "coin_reward": 5,
+   "is_active": true
+  },
+  {
+   "id": 23,
+   "category": "mental",
+   "frequency": "daily",
+   "difficulty": "easy",
+   "target": 5,
+   "unit_en": "pages",
+   "unit_ar": "صفحات",
+   "title_en": "Read pages from a book",
+   "title_ar": "اقرأ صفحات من كتاب",
+   "description_en": "Read at least 5 pages from a book to nourish your mind and focus.",
+   "description_ar": "اقرأ 5 صفحات على الأقل من كتاب من اختيارك لتغذية عقلك وتوسيع مداركك.",
+   "xp_reward": 15,
+   "coin_reward": 5,
+   "is_active": true
+  },
+  {
+   "id": 24,
+   "category": "mental",
+   "frequency": "daily",
+   "difficulty": "easy",
+   "target": 1,
+   "unit_en": "",
+   "unit_ar": "",
+   "title_en": "Journal your thoughts",
+   "title_ar": "دوّن في دفتر يومياتك",
+   "description_en": "Spend a few mindful moments writing your thoughts, feelings, or reflections.",
+   "description_ar": "اكتب لبضع دقائق مذكراتك أو مشاعرك أو ما يجول في خاطرك اليوم.",
+   "xp_reward": 15,
+   "coin_reward": 5,
+   "is_active": true
+  },
+  {
+   "id": 101,
+   "category": "physical",
+   "frequency": "weekly",
+   "difficulty": "medium",
+   "target": 3,
+   "unit_en": "workouts",
+   "unit_ar": "تمارين",
+   "title_en": "Complete three workouts",
+   "title_ar": "أكمل ثلاث تمارين رياضية",
+   "description_en": "Move your body three times this week.",
+   "description_ar": "حرّك جسمك ثلاث مرات هذا الأسبوع.",
+   "xp_reward": 100,
+   "coin_reward": 40,
+   "is_active": true
+  },
+  {
+   "id": 102,
+   "category": "physical",
+   "frequency": "weekly",
+   "difficulty": "hard",
+   "target": 7,
+   "unit_en": "days",
+   "unit_ar": "أيام",
+   "title_en": "7-Day Cold Shower Grit",
+   "title_ar": "تحدي الاستحمام البارد لـ 7 أيام",
+   "description_en": "Finish your morning routine with at least 60 seconds of cold water.",
+   "description_ar": "أنهِ روتينك الصباحي بدقيقة على الأقل من الماء البارد.",
+   "xp_reward": 150,
+   "coin_reward": 50,
+   "is_active": true
+  },
+  {
+   "id": 103,
+   "category": "mental",
+   "frequency": "weekly",
+   "difficulty": "easy",
+   "target": 1,
+   "unit_en": "chapter",
+   "unit_ar": "فصل",
+   "title_en": "Read a book chapter",
+   "title_ar": "اقرأ فصلاً من كتاب",
+   "description_en": "Pick a book and finish one chapter this week.",
+   "description_ar": "اختر كتابًا وأنهِ فصلاً هذا الأسبوع.",
+   "xp_reward": 80,
+   "coin_reward": 30,
+   "is_active": true
+  },
+  {
+   "id": 104,
+   "category": "soul",
+   "frequency": "weekly",
+   "difficulty": "medium",
+   "target": 5,
+   "unit_en": "days",
+   "unit_ar": "أيام",
+   "title_en": "Keep a consistent reflection routine",
+   "title_ar": "حافظ على روتين تأمل منتظم",
+   "description_en": "Reflect for a few minutes on five days this week.",
+   "description_ar": "تأمّل بضع دقائق في خمسة أيام هذا الأسبوع.",
+   "xp_reward": 100,
+   "coin_reward": 40,
+   "is_active": true
+  },
+  {
+   "id": 105,
+   "category": "mental",
+   "frequency": "weekly",
+   "difficulty": "medium",
+   "target": 3,
+   "unit_en": "evenings",
+   "unit_ar": "أمسيات",
+   "title_en": "Three phone-free evenings",
+   "title_ar": "ثلاث أمسيات بلا هاتف",
+   "description_en": "Put the phone away after dinner and enjoy the evening.",
+   "description_ar": "ضع الهاتف جانبًا بعد العشاء واستمتع بالمساء.",
+   "xp_reward": 90,
+   "coin_reward": 35,
+   "is_active": true
+  },
+  {
+   "id": 201,
+   "category": "physical",
+   "frequency": "monthly",
+   "difficulty": "hard",
+   "target": 12,
+   "unit_en": "workouts",
+   "unit_ar": "تمارين",
+   "title_en": "Complete 12 workouts",
+   "title_ar": "أكمل 12 تمرينًا",
+   "description_en": "Stay active all month long.",
+   "description_ar": "حافظ على نشاطك طوال الشهر.",
+   "xp_reward": 300,
+   "coin_reward": 120,
+   "is_active": true
+  },
+  {
+   "id": 202,
+   "category": "mental",
+   "frequency": "monthly",
+   "difficulty": "medium",
+   "target": 10,
+   "unit_en": "sessions",
+   "unit_ar": "جلسات",
+   "title_en": "Learn a new skill",
+   "title_ar": "تعلّم مهارة جديدة",
+   "description_en": "Pick a skill and practise it 10 times this month.",
+   "description_ar": "اختر مهارة ومارسها 10 مرات هذا الشهر.",
+   "xp_reward": 250,
+   "coin_reward": 100,
+   "is_active": true
+  },
+  {
+   "id": 203,
+   "category": "soul",
+   "frequency": "monthly",
+   "difficulty": "hard",
+   "target": 20,
+   "unit_en": "days",
+   "unit_ar": "أيام",
+   "title_en": "Maintain a healthy routine",
+   "title_ar": "حافظ على روتين صحي منتظم",
+   "description_en": "Follow your healthy routine on 20 days this month.",
+   "description_ar": "التزم بروتينك الصحي في 20 يومًا هذا الشهر.",
+   "xp_reward": 350,
+   "coin_reward": 150,
+   "is_active": true
+  },
+  {
+   "id": 204,
+   "category": "soul",
+   "frequency": "monthly",
+   "difficulty": "medium",
+   "target": 5,
+   "unit_en": "acts",
+   "unit_ar": "أعمال",
+   "title_en": "Perform 5 acts of kindness",
+   "title_ar": "قم بخمسة أعمال لطف",
+   "description_en": "Make someone’s day better, five times.",
+   "description_ar": "اجعل يوم أحدهم أفضل، خمس مرات.",
+   "xp_reward": 200,
+   "coin_reward": 80,
+   "is_active": true
+  }
+ ],
+ "events": [
+  {
+   "id": 1,
+   "title_en": "7-Day Discipline Challenge",
+   "title_ar": "تحدي الانضباط لـ 7 أيام",
+   "description_en": "Stay on track every day for a full week. Small steps, big discipline.",
+   "description_ar": "حافظ على التزامك كل يوم لمدة أسبوع كامل. خطوات صغيرة وانضباط كبير.",
+   "duration_days": 7,
+   "required_days": 7,
+   "start_rule": "next_monday",
+   "featured": true,
+   "xp_reward": 150,
+   "coin_reward": 60,
+   "reward_item_id": 24,
+   "icon": "shield",
+   "color": "#22C55E"
+  },
+  {
+   "id": 2,
+   "title_en": "30-Day Better Habits",
+   "title_ar": "30 يومًا لعادات أفضل",
+   "description_en": "Build lasting habits over 30 days. Log at least 25 good days.",
+   "description_ar": "ابنِ عادات دائمة خلال 30 يومًا. سجّل 25 يومًا جيدًا على الأقل.",
+   "duration_days": 30,
+   "required_days": 25,
+   "start_rule": "anytime",
+   "featured": true,
+   "xp_reward": 600,
+   "coin_reward": 250,
+   "reward_item_id": 25,
+   "icon": "sprout",
+   "color": "#16A34A"
+  },
+  {
+   "id": 3,
+   "title_en": "Mind & Body Week",
+   "title_ar": "أسبوع العقل والجسد",
+   "description_en": "Seven days to care for your body and your mind. Log at least 5 good days.",
+   "description_ar": "سبعة أيام للعناية بجسمك وعقلك. سجّل 5 أيام جيدة على الأقل.",
+   "duration_days": 7,
+   "required_days": 5,
+   "start_rule": "next_monday",
+   "featured": false,
+   "xp_reward": 120,
+   "coin_reward": 50,
+   "reward_item_id": 26,
+   "icon": "heart",
+   "color": "#0EA5E9"
+  },
+  {
+   "id": 4,
+   "title_en": "Consistency Month",
+   "title_ar": "شهر الاستمرارية",
+   "description_en": "Stay consistent from the first to the last day of the month. Log at least 24 good days.",
+   "description_ar": "حافظ على استمراريتك من أول الشهر لآخره. سجّل 24 يومًا جيدًا على الأقل.",
+   "duration_days": 30,
+   "required_days": 24,
+   "start_rule": "next_month",
+   "featured": false,
+   "xp_reward": 700,
+   "coin_reward": 300,
+   "reward_item_id": 27,
+   "icon": "calendar-days",
+   "color": "#F59E0B"
+  }
+ ],
+ "achievements": [
+  {
+   "id": 1,
+   "code": "first_day",
+   "title_en": "First Day",
+   "title_ar": "اليوم الأول",
+   "description_en": "Log your first good day.",
+   "description_ar": "سجّل أول يوم جيد.",
+   "icon": "sprout",
+   "condition_type": "success_days",
+   "condition_value": 1,
+   "xp_reward": 20,
+   "coin_reward": 5
+  },
+  {
+   "id": 2,
+   "code": "streak_3",
+   "title_en": "3-Day Streak",
+   "title_ar": "سلسلة 3 أيام",
+   "description_en": "Reach a 3-day streak.",
+   "description_ar": "حقق سلسلة من 3 أيام.",
+   "icon": "flame",
+   "condition_type": "streak",
+   "condition_value": 3,
+   "xp_reward": 30,
+   "coin_reward": 10
+  },
+  {
+   "id": 3,
+   "code": "streak_7",
+   "title_en": "7-Day Streak",
+   "title_ar": "سلسلة 7 أيام",
+   "description_en": "Reach a 7-day streak.",
+   "description_ar": "حقق سلسلة من 7 أيام.",
+   "icon": "flame",
+   "condition_type": "streak",
+   "condition_value": 7,
+   "xp_reward": 60,
+   "coin_reward": 20
+  },
+  {
+   "id": 4,
+   "code": "streak_30",
+   "title_en": "30-Day Streak",
+   "title_ar": "سلسلة 30 يومًا",
+   "description_en": "Reach a 30-day streak.",
+   "description_ar": "حقق سلسلة من 30 يومًا.",
+   "icon": "flame",
+   "condition_type": "streak",
+   "condition_value": 30,
+   "xp_reward": 200,
+   "coin_reward": 80
+  },
+  {
+   "id": 5,
+   "code": "streak_60",
+   "title_en": "60-Day Streak",
+   "title_ar": "سلسلة 60 يومًا",
+   "description_en": "Reach a 60-day streak.",
+   "description_ar": "حقق سلسلة من 60 يومًا.",
+   "icon": "medal",
+   "condition_type": "streak",
+   "condition_value": 60,
+   "xp_reward": 350,
+   "coin_reward": 150
+  },
+  {
+   "id": 6,
+   "code": "streak_100",
+   "title_en": "100-Day Streak",
+   "title_ar": "سلسلة 100 يوم",
+   "description_en": "Reach a 100-day streak.",
+   "description_ar": "حقق سلسلة من 100 يوم.",
+   "icon": "trophy",
+   "condition_type": "streak",
+   "condition_value": 100,
+   "xp_reward": 600,
+   "coin_reward": 250
+  },
+  {
+   "id": 7,
+   "code": "challenge_master",
+   "title_en": "Challenge Master",
+   "title_ar": "سيد التحديات",
+   "description_en": "Complete 25 challenges.",
+   "description_ar": "أكمل 25 تحديًا.",
+   "icon": "target",
+   "condition_type": "challenges",
+   "condition_value": 25,
+   "xp_reward": 150,
+   "coin_reward": 60
+  },
+  {
+   "id": 8,
+   "code": "consistency_champion",
+   "title_en": "Consistency Champion",
+   "title_ar": "بطل الاستمرارية",
+   "description_en": "Log 100 good days in total.",
+   "description_ar": "سجّل 100 يوم جيد في المجموع.",
+   "icon": "medal",
+   "condition_type": "success_days",
+   "condition_value": 100,
+   "xp_reward": 400,
+   "coin_reward": 150
+  },
+  {
+   "id": 9,
+   "code": "getting_started",
+   "title_en": "Getting Started",
+   "title_ar": "بداية موفقة",
+   "description_en": "Complete 5 challenges.",
+   "description_ar": "أكمل 5 تحديات.",
+   "icon": "check-check",
+   "condition_type": "challenges",
+   "condition_value": 5,
+   "xp_reward": 50,
+   "coin_reward": 15
+  },
+  {
+   "id": 10,
+   "code": "level_5",
+   "title_en": "Level 5",
+   "title_ar": "المستوى 5",
+   "description_en": "Reach level 5.",
+   "description_ar": "اوصل إلى المستوى 5.",
+   "icon": "zap",
+   "condition_type": "level",
+   "condition_value": 5,
+   "xp_reward": 80,
+   "coin_reward": 30
+  },
+  {
+   "id": 11,
+   "code": "level_10",
+   "title_en": "Level 10",
+   "title_ar": "المستوى 10",
+   "description_en": "Reach level 10.",
+   "description_ar": "اوصل إلى المستوى 10.",
+   "icon": "crown",
+   "condition_type": "level",
+   "condition_value": 10,
+   "xp_reward": 200,
+   "coin_reward": 80
+  },
+  {
+   "id": 12,
+   "code": "first_event",
+   "title_en": "Event Finisher",
+   "title_ar": "منجز الفعاليات",
+   "description_en": "Complete your first event.",
+   "description_ar": "أكمل أول فعالية لك.",
+   "icon": "calendar-days",
+   "condition_type": "events",
+   "condition_value": 1,
+   "xp_reward": 100,
+   "coin_reward": 40
+  },
+  {
+   "id": 13,
+   "code": "collector",
+   "title_en": "Collector",
+   "title_ar": "هاوي جمع",
+   "description_en": "Own 5 store items.",
+   "description_ar": "امتلك 5 عناصر من المتجر.",
+   "icon": "shopping-bag",
+   "condition_type": "items",
+   "condition_value": 5,
+   "xp_reward": 60,
+   "coin_reward": 0
+  },
+  {
+   "id": 14,
+   "code": "streak_365",
+   "title_en": "Unstoppable",
+   "title_ar": "لا يُقهر",
+   "description_en": "Reach a 365-day streak.",
+   "description_ar": "حقق سلسلة من 365 يومًا.",
+   "icon": "crown",
+   "condition_type": "streak",
+   "condition_value": 365,
+   "xp_reward": 1500,
+   "coin_reward": 600
+  }
+ ],
+ "cosmetic_items": [
+  {
+   "id": 1,
+   "category": "banner",
+   "name_en": "Calm Sky",
+   "name_ar": "سماء هادئة",
+   "rarity": "common",
+   "price": 40,
+   "preview_url": null,
+   "asset_data": {
+    "colors": [
+     "#89f7fe",
+     "#66a6ff"
+    ]
+   },
+   "is_available": true,
+   "collection": "Minimalist",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 2,
+   "category": "banner",
+   "name_en": "Forest Dawn",
+   "name_ar": "فجر الغابة",
+   "rarity": "common",
+   "price": 40,
+   "preview_url": null,
+   "asset_data": {
+    "colors": [
+     "#56ab2f",
+     "#a8e063"
+    ]
+   },
+   "is_available": true,
+   "collection": "Nature",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 3,
+   "category": "banner",
+   "name_en": "Sunset Drive",
+   "name_ar": "غروب",
+   "rarity": "uncommon",
+   "price": 90,
+   "preview_url": null,
+   "asset_data": {
+    "colors": [
+     "#ff7e5f",
+     "#feb47b"
+    ]
+   },
+   "is_available": true,
+   "collection": "Abstract",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "popular"
+  },
+  {
+   "id": 4,
+   "category": "banner",
+   "name_en": "Neon Grid",
+   "name_ar": "شبكة نيون",
+   "rarity": "rare",
+   "price": 180,
+   "preview_url": null,
+   "asset_data": {
+    "colors": [
+     "#7F00FF",
+     "#E100FF"
+    ]
+   },
+   "is_available": true,
+   "collection": "Futuristic",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "new"
+  },
+  {
+   "id": 5,
+   "category": "banner",
+   "name_en": "Golden Crown",
+   "name_ar": "التاج الذهبي",
+   "rarity": "legendary",
+   "price": 700,
+   "preview_url": null,
+   "asset_data": {
+    "colors": [
+     "#f7971e",
+     "#ffd200"
+    ]
+   },
+   "is_available": true,
+   "collection": "Rank",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "featured"
+  },
+  {
+   "id": 6,
+   "category": "decoration",
+   "name_en": "Soft Glow",
+   "name_ar": "توهج ناعم",
+   "rarity": "common",
+   "price": 50,
+   "preview_url": null,
+   "asset_data": {
+    "glow": true,
+    "color": "#80DEEA",
+    "width": 3
+   },
+   "is_available": true,
+   "collection": "Basic",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 7,
+   "category": "decoration",
+   "name_en": "Emerald Ring",
+   "name_ar": "حلقة زمردية",
+   "rarity": "uncommon",
+   "price": 110,
+   "preview_url": null,
+   "asset_data": {
+    "glow": true,
+    "color": "#2ECC71",
+    "width": 4
+   },
+   "is_available": true,
+   "collection": "Basic",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 8,
+   "category": "decoration",
+   "name_en": "Fire Frame",
+   "name_ar": "إطار ناري",
+   "rarity": "epic",
+   "price": 360,
+   "preview_url": null,
+   "asset_data": {
+    "glow": true,
+    "color": "#FF5722",
+    "width": 5
+   },
+   "is_available": true,
+   "collection": "Fire",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 9,
+   "category": "decoration",
+   "name_en": "Ice Frame",
+   "name_ar": "إطار جليدي",
+   "rarity": "epic",
+   "price": 360,
+   "preview_url": null,
+   "asset_data": {
+    "glow": true,
+    "color": "#4FC3F7",
+    "width": 5
+   },
+   "is_available": true,
+   "collection": "Ice",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "new"
+  },
+  {
+   "id": 10,
+   "category": "avatar",
+   "name_en": "Warrior",
+   "name_ar": "المحارب",
+   "rarity": "common",
+   "price": 60,
+   "preview_url": null,
+   "asset_data": {
+    "bg": "#455A64",
+    "emoji": "🛡️"
+   },
+   "is_available": true,
+   "collection": "Warrior",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 11,
+   "category": "avatar",
+   "name_en": "Wolf",
+   "name_ar": "الذئب",
+   "rarity": "uncommon",
+   "price": 120,
+   "preview_url": null,
+   "asset_data": {
+    "bg": "#37474F",
+    "emoji": "🐺"
+   },
+   "is_available": true,
+   "collection": "Fantasy",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "popular"
+  },
+  {
+   "id": 12,
+   "category": "avatar",
+   "name_en": "Robot",
+   "name_ar": "الروبوت",
+   "rarity": "rare",
+   "price": 200,
+   "preview_url": null,
+   "asset_data": {
+    "bg": "#283593",
+    "emoji": "🤖"
+   },
+   "is_available": true,
+   "collection": "Futuristic",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 13,
+   "category": "avatar",
+   "name_en": "Dragon",
+   "name_ar": "التنين",
+   "rarity": "legendary",
+   "price": 650,
+   "preview_url": null,
+   "asset_data": {
+    "bg": "#B71C1C",
+    "emoji": "🐉"
+   },
+   "is_available": true,
+   "collection": "Mythical",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "popular"
+  },
+  {
+   "id": 14,
+   "category": "avatar",
+   "name_en": "Phoenix",
+   "name_ar": "العنقاء",
+   "rarity": "mythic",
+   "price": 1200,
+   "preview_url": null,
+   "asset_data": {
+    "bg": "#E65100",
+    "emoji": "🔥"
+   },
+   "is_available": true,
+   "collection": "Mythical",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "featured"
+  },
+  {
+   "id": 15,
+   "category": "animation",
+   "name_en": "Soft Pulse",
+   "name_ar": "نبض هادئ",
+   "rarity": "uncommon",
+   "price": 150,
+   "preview_url": null,
+   "asset_data": {
+    "type": "pulse",
+    "color": "#80CBC4"
+   },
+   "is_available": true,
+   "collection": "Basic",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 16,
+   "category": "animation",
+   "name_en": "Sparkles",
+   "name_ar": "لمعان",
+   "rarity": "rare",
+   "price": 280,
+   "preview_url": null,
+   "asset_data": {
+    "type": "sparkle",
+    "color": "#FFD54F"
+   },
+   "is_available": true,
+   "collection": "Effects",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 17,
+   "category": "animation",
+   "name_en": "Flames",
+   "name_ar": "ألسنة اللهب",
+   "rarity": "epic",
+   "price": 480,
+   "preview_url": null,
+   "asset_data": {
+    "type": "fire",
+    "color": "#FF7043"
+   },
+   "is_available": true,
+   "collection": "Fire",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "new"
+  },
+  {
+   "id": 18,
+   "category": "badge",
+   "name_en": "First Flame",
+   "name_ar": "أول شعلة",
+   "rarity": "common",
+   "price": 30,
+   "preview_url": null,
+   "asset_data": {
+    "icon": "flame",
+    "color": "#F97316"
+   },
+   "is_available": true,
+   "collection": "Badges",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "popular"
+  },
+  {
+   "id": 19,
+   "category": "badge",
+   "name_en": "Iron Will",
+   "name_ar": "إرادة حديدية",
+   "rarity": "uncommon",
+   "price": 80,
+   "preview_url": null,
+   "asset_data": {
+    "icon": "shield",
+    "color": "#64748B"
+   },
+   "is_available": true,
+   "collection": "Badges",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 20,
+   "category": "badge",
+   "name_en": "Sage",
+   "name_ar": "حكيم",
+   "rarity": "rare",
+   "price": 120,
+   "preview_url": null,
+   "asset_data": {
+    "icon": "brain",
+    "color": "#8B5CF6"
+   },
+   "is_available": true,
+   "collection": "Badges",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "new"
+  },
+  {
+   "id": 21,
+   "category": "badge",
+   "name_en": "Big Heart",
+   "name_ar": "قلب كبير",
+   "rarity": "rare",
+   "price": 120,
+   "preview_url": null,
+   "asset_data": {
+    "icon": "heart",
+    "color": "#EC4899"
+   },
+   "is_available": true,
+   "collection": "Badges",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 22,
+   "category": "badge",
+   "name_en": "Trailblazer",
+   "name_ar": "رائد",
+   "rarity": "epic",
+   "price": 200,
+   "preview_url": null,
+   "asset_data": {
+    "icon": "zap",
+    "color": "#EAB308"
+   },
+   "is_available": true,
+   "collection": "Badges",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "featured"
+  },
+  {
+   "id": 23,
+   "category": "badge",
+   "name_en": "Crown",
+   "name_ar": "التاج",
+   "rarity": "legendary",
+   "price": 500,
+   "preview_url": null,
+   "asset_data": {
+    "icon": "crown",
+    "color": "#F59E0B"
+   },
+   "is_available": true,
+   "collection": "Badges",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "featured"
+  },
+  {
+   "id": 24,
+   "category": "badge",
+   "name_en": "Discipline 7",
+   "name_ar": "انضباط 7",
+   "rarity": "rare",
+   "price": 0,
+   "preview_url": null,
+   "asset_data": {
+    "icon": "shield",
+    "color": "#22C55E"
+   },
+   "is_available": false,
+   "collection": "Badges",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 25,
+   "category": "badge",
+   "name_en": "Better Habits 30",
+   "name_ar": "عادات أفضل 30",
+   "rarity": "epic",
+   "price": 0,
+   "preview_url": null,
+   "asset_data": {
+    "icon": "sprout",
+    "color": "#16A34A"
+   },
+   "is_available": false,
+   "collection": "Badges",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 26,
+   "category": "badge",
+   "name_en": "Mind & Body",
+   "name_ar": "العقل والجسد",
+   "rarity": "rare",
+   "price": 0,
+   "preview_url": null,
+   "asset_data": {
+    "icon": "heart",
+    "color": "#0EA5E9"
+   },
+   "is_available": false,
+   "collection": "Badges",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 27,
+   "category": "badge",
+   "name_en": "Consistency Month",
+   "name_ar": "شهر الاستمرارية",
+   "rarity": "epic",
+   "price": 0,
+   "preview_url": null,
+   "asset_data": {
+    "icon": "calendar-days",
+    "color": "#F59E0B"
+   },
+   "is_available": false,
+   "collection": "Badges",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 28,
+   "category": "banner",
+   "name_en": "Cosmic Galaxy I",
+   "name_ar": "المجرة الكونية 1",
+   "rarity": "rare",
+   "price": 40,
+   "preview_url": "assets/images/banners/rare/galaxy_1.png",
+   "asset_data": {
+    "image": "assets/images/banners/rare/galaxy_1.png"
+   },
+   "is_available": true,
+   "collection": "Cosmic",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 29,
+   "category": "banner",
+   "name_en": "Cosmic Galaxy II",
+   "name_ar": "المجرة الكونية 2",
+   "rarity": "rare",
+   "price": 40,
+   "preview_url": "assets/images/banners/rare/galaxy_02.png",
+   "asset_data": {
+    "image": "assets/images/banners/rare/galaxy_02.png"
+   },
+   "is_available": true,
+   "collection": "Cosmic",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 30,
+   "category": "banner",
+   "name_en": "Emerald Nature I",
+   "name_ar": "الطبيعة الساحرة 1",
+   "rarity": "rare",
+   "price": 40,
+   "preview_url": "assets/images/banners/rare/nature_01.png",
+   "asset_data": {
+    "image": "assets/images/banners/rare/nature_01.png"
+   },
+   "is_available": true,
+   "collection": "Nature",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 31,
+   "category": "banner",
+   "name_en": "Emerald Nature II",
+   "name_ar": "الطبيعة الساحرة 2",
+   "rarity": "rare",
+   "price": 40,
+   "preview_url": "assets/images/banners/rare/nature_02.png",
+   "asset_data": {
+    "image": "assets/images/banners/rare/nature_02.png"
+   },
+   "is_available": true,
+   "collection": "Nature",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 32,
+   "category": "banner",
+   "name_en": "Emerald Nature III",
+   "name_ar": "الطبيعة الساحرة 3",
+   "rarity": "rare",
+   "price": 40,
+   "preview_url": "assets/images/banners/rare/nature_03.png",
+   "asset_data": {
+    "image": "assets/images/banners/rare/nature_03.png"
+   },
+   "is_available": true,
+   "collection": "Nature",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 33,
+   "category": "banner",
+   "name_en": "Emerald Nature IV",
+   "name_ar": "الطبيعة الساحرة 4",
+   "rarity": "rare",
+   "price": 40,
+   "preview_url": "assets/images/banners/rare/nature_05.png",
+   "asset_data": {
+    "image": "assets/images/banners/rare/nature_05.png"
+   },
+   "is_available": true,
+   "collection": "Nature",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 34,
+   "category": "banner",
+   "name_en": "Samurai Bushido",
+   "name_ar": "شرف الساموراي",
+   "rarity": "rare",
+   "price": 40,
+   "preview_url": "assets/images/banners/rare/samurai1.png",
+   "asset_data": {
+    "image": "assets/images/banners/rare/samurai1.png"
+   },
+   "is_available": true,
+   "collection": "Warriors",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 35,
+   "category": "banner",
+   "name_en": "Crimson Dragon",
+   "name_ar": "التنين القرمزي",
+   "rarity": "epic",
+   "price": 100,
+   "preview_url": "assets/images/banners/epic/dragon_1.png",
+   "asset_data": {
+    "image": "assets/images/banners/epic/dragon_1.png"
+   },
+   "is_available": true,
+   "collection": "Mythical",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "popular"
+  },
+  {
+   "id": 36,
+   "category": "banner",
+   "name_en": "Azure Dragon",
+   "name_ar": "التنين الأزرق",
+   "rarity": "epic",
+   "price": 100,
+   "preview_url": "assets/images/banners/epic/dragon_2.png",
+   "asset_data": {
+    "image": "assets/images/banners/epic/dragon_2.png"
+   },
+   "is_available": true,
+   "collection": "Mythical",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "popular"
+  },
+  {
+   "id": 37,
+   "category": "banner",
+   "name_en": "Mystic Twilight",
+   "name_ar": "الغسق الساحر",
+   "rarity": "epic",
+   "price": 100,
+   "preview_url": "assets/images/banners/epic/nature_04.png",
+   "asset_data": {
+    "image": "assets/images/banners/epic/nature_04.png"
+   },
+   "is_available": true,
+   "collection": "Nature",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 38,
+   "category": "banner",
+   "name_en": "Ronin Blade",
+   "name_ar": "سيف الرونين",
+   "rarity": "epic",
+   "price": 100,
+   "preview_url": "assets/images/banners/epic/samurai2.png",
+   "asset_data": {
+    "image": "assets/images/banners/epic/samurai2.png"
+   },
+   "is_available": true,
+   "collection": "Warriors",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": null
+  },
+  {
+   "id": 39,
+   "category": "banner",
+   "name_en": "Shadow Samurai",
+   "name_ar": "ساموراي الظلال",
+   "rarity": "epic",
+   "price": 100,
+   "preview_url": "assets/images/banners/epic/samurai3.png",
+   "asset_data": {
+    "image": "assets/images/banners/epic/samurai3.png"
+   },
+   "is_available": true,
+   "collection": "Warriors",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "new"
+  },
+  {
+   "id": 40,
+   "category": "banner",
+   "name_en": "Living Mountain (Animated)",
+   "name_ar": "الجبل الحي (متحرك)",
+   "rarity": "legendary",
+   "price": 500,
+   "preview_url": "assets/images/banners/lagendary/mountine.gif",
+   "asset_data": {
+    "image": "assets/images/banners/lagendary/mountine.gif"
+   },
+   "is_available": true,
+   "collection": "Animated",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "featured"
+  },
+  {
+   "id": 41,
+   "category": "banner",
+   "name_en": "Rising Phoenix (Animated)",
+   "name_ar": "العنقاء الخالدة (متحرك)",
+   "rarity": "legendary",
+   "price": 500,
+   "preview_url": "assets/images/banners/lagendary/Pheonix.gif",
+   "asset_data": {
+    "image": "assets/images/banners/lagendary/Pheonix.gif"
+   },
+   "is_available": true,
+   "collection": "Animated",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "featured"
+  },
+  {
+   "id": 42,
+   "category": "banner",
+   "name_en": "Grandmaster Samurai",
+   "name_ar": "السيد الأكبر للساموراي",
+   "rarity": "legendary",
+   "price": 300,
+   "preview_url": "assets/images/banners/lagendary/samurai4.png",
+   "asset_data": {
+    "image": "assets/images/banners/lagendary/samurai4.png"
+   },
+   "is_available": true,
+   "collection": "Warriors",
+   "created_at": "2026-01-01T00:00:00.000Z",
+   "tag": "new"
+  }
+ ]
+}

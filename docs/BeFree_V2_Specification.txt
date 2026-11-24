@@ -1,0 +1,626 @@
+# BeFree V2 — Complete Mobile Application UI/UX Specification
+
+## 1. PROJECT OVERVIEW
+
+Application name: BeFree
+
+Platforms: iOS and Android
+
+Product type: Habit tracking, self-improvement, discipline, and personal development.
+
+Tagline: "Your journey. Your freedom."
+
+### Main Concept
+
+BeFree is a personal development application designed to help users overcome unwanted habits, build discipline, develop healthy routines, and improve themselves physically, mentally, and spiritually.
+
+The application combines:
+- Apple's minimalist and premium design philosophy.
+- Duolingo's gamification, levels, challenges, and rewards.
+- Discord's profile customization, avatars, banners, and decorations.
+- Fitness applications' progress tracking and statistics.
+
+IMPORTANT: This is a redesign of an existing V1 application. Preserve its existing core functionality, especially daily check-ins, streak tracking, calendar, statistics, user accounts, and profile management. Improve the existing experience and introduce the new features described below.
+
+## 2. DESIGN SYSTEM
+
+### Visual Direction
+
+Create a simple, elegant, modern, premium, and user-friendly interface.
+
+Design rules:
+- White primary background.
+- Light grey secondary backgrounds.
+- Dark typography.
+- Green for successful days.
+- Red for unsuccessful days.
+- No gradients.
+- No excessive shadows.
+- No unnecessary cards.
+- Rounded corners between 18px and 24px.
+- Generous spacing.
+- Clean layouts.
+- Smooth transitions.
+- Minimal animations.
+- Consistent components.
+- Mobile-first responsive design.
+
+### Color Palette
+
+Primary background: #FFFFFF
+Secondary background: #F3F4F6
+Primary text: #17191F
+Secondary text: #777D87
+Border: #E5E7EB
+Success green: #22C55E
+Error red: #EF4444
+
+STRICT STATUS COLOR RULE:
+
+Only use green and red for daily habit statuses.
+
+- Green circle with checkmark: Successful day.
+- Red circle with X: Unsuccessful day.
+- Empty grey circle: Future or unrecorded day.
+
+Never use yellow or orange for daily statuses.
+
+### Typography
+
+Use SF Pro or Inter.
+
+- Large bold page titles.
+- Medium-weight section titles.
+- Simple body text.
+- Small secondary descriptions.
+- Clear numerical progress indicators.
+
+### Icons
+
+Use Lucide icons consistently.
+
+Required icons:
+house, target, calendar-days, shopping-bag, user-round, flame, check, x, dumbbell, brain, heart, chart-no-axes-combined, coins, zap, trophy, medal, sparkles, bell, settings, image, lock, pencil, search, plus, chevron-right, arrow-left, circle, check-circle.
+
+Use the official Google logo for Google authentication.
+
+## 3. MAIN NAVIGATION
+
+Create a fixed bottom navigation bar with five tabs:
+
+1. Home — house icon.
+2. Challenges — target icon.
+3. Events — calendar-days icon.
+4. Store — shopping-bag icon.
+5. Profile — user-round icon.
+
+The active tab should have a soft green background and green icon/text.
+
+Other icons should be grey.
+
+Calendar, statistics, and streak details should be accessible from Home and Profile.
+
+## 4. COMPLETE APPLICATION PAGES
+
+### SECTION A — AUTHENTICATION AND ONBOARDING
+
+PAGE 01 — Splash Screen
+- BeFree logo.
+- Minimalist brand symbol.
+- Tagline: "Your journey. Your freedom."
+- White background.
+- Simple loading animation.
+
+PAGE 02 — Onboarding
+Create three introductory screens:
+1. Take control of your habits.
+2. Build your streak.
+3. Become your best self.
+
+Include Skip, Continue, and Get Started buttons.
+
+PAGE 03 — Welcome / Login
+- BeFree logo.
+- Welcome message.
+- Continue with Google.
+- Continue with Apple.
+- Continue with Email.
+- Login and registration navigation.
+- Terms and Privacy Policy.
+
+Google login must be the most prominent authentication option.
+
+PAGE 04 — Registration
+- Username.
+- Email.
+- Password.
+- Confirm password.
+- Create account button.
+
+PAGE 05 — Initial Setup
+- Choose username.
+- Select avatar.
+- Choose primary personal goal.
+- Select timezone.
+- Configure daily reminder time.
+
+PAGE 06 — Notification Permission
+Ask permission for:
+- Daily reminders.
+- Challenge notifications.
+- Event notifications.
+- Achievement notifications.
+
+### SECTION B — HOME AND STREAK
+
+PAGE 07 — Home Dashboard
+
+The most important page in the application.
+
+Display:
+- Personalized greeting.
+- Coin balance.
+- Notification icon.
+- Large current streak with flame icon.
+- Today's check-in.
+- Large green checkmark button for YES.
+- Large red X button for NO.
+- Today's challenge progress.
+- Physical, Mental, and Soul challenge indicators.
+- Small weekly streak preview.
+- Upcoming event reminder.
+
+The user should immediately understand their progress and what they need to do today.
+
+Avoid unnecessary cards and excessive information.
+
+PAGE 08 — Daily Check-in
+
+Display:
+- Current date.
+- Simple question: "Did you stay on track today?"
+- Large green YES button with checkmark.
+- Large red NO button with X.
+- Optional personal note.
+- Confirmation before submitting.
+
+Allow only one daily check-in per user per day.
+
+PAGE 09 — Streak Details
+
+Display:
+- Current streak.
+- Best streak.
+- Large flame icon.
+- Current level.
+- Next milestone.
+- Progress bar.
+- Streak history.
+- Unlockable achievements.
+
+PAGE 10 — Calendar
+
+Create a minimalist monthly calendar.
+
+Features:
+- Current month and year.
+- Previous and next month navigation.
+- Seven-day calendar layout.
+- Green circles with checkmarks.
+- Red circles with X symbols.
+- Empty outlined circles for future days.
+- Subtle border around the current date.
+
+PAGE 11 — Day Details
+
+When a user selects a calendar date, display:
+- Selected date.
+- Daily status.
+- Completed challenges.
+- Daily notes.
+- Relevant achievements.
+
+### SECTION C — CHALLENGES
+
+PAGE 12 — Challenges Dashboard
+
+Display three categories:
+- Physical.
+- Mental.
+- Soul.
+
+Include three frequency filters:
+- Daily.
+- Weekly.
+- Monthly.
+
+Display progress and rewards.
+
+PAGE 13 — Daily Challenges
+
+Examples:
+Physical: Walk 8,000 steps.
+Mental: Read for 20 minutes.
+Soul: Spend 10 minutes reflecting.
+
+Each challenge displays its completion status and reward.
+
+PAGE 14 — Weekly Challenges
+
+Examples:
+- Complete three workouts.
+- Read a book chapter.
+- Maintain a consistent reflection routine.
+
+Display weekly completion progress.
+
+PAGE 15 — Monthly Challenges
+
+Examples:
+- Complete 12 workouts.
+- Learn a new skill.
+- Maintain a consistent healthy routine.
+
+Display monthly completion progress.
+
+PAGE 16 — Challenge Details
+
+Display:
+- Challenge title.
+- Category.
+- Description.
+- Difficulty.
+- Deadline.
+- Progress.
+- XP reward.
+- Coin reward.
+- Complete challenge button.
+
+PAGE 17 — Create Challenge
+
+Allow users to create custom challenges.
+
+Fields:
+- Challenge name.
+- Description.
+- Category: Physical, Mental, or Soul.
+- Frequency: Daily, Weekly, or Monthly.
+- Target.
+- Start date.
+- End date.
+- Reminder settings.
+
+PAGE 18 — Challenge History
+
+Display:
+- Completed challenges.
+- Active challenges.
+- Failed or expired challenges.
+- Rewards earned.
+- Completion dates.
+
+### SECTION D — EVENTS
+
+PAGE 19 — Events Dashboard
+
+Display:
+- Featured events.
+- Upcoming events.
+- Active events.
+- Completed events.
+
+Examples:
+- 7-Day Discipline Challenge.
+- 30-Day Better Habits.
+- Mind & Body Week.
+- Consistency Month.
+
+PAGE 20 — Event Details
+
+Display:
+- Event cover image.
+- Event title.
+- Description.
+- Duration.
+- Start date.
+- End date.
+- Rewards.
+- Participation information.
+- Join event button.
+
+PAGE 21 — Active Events
+
+Display all events the user has joined.
+
+Show:
+- Event progress.
+- Remaining time.
+- Completion percentage.
+- Rewards.
+
+PAGE 22 — Event Leaderboard
+
+Optional community ranking.
+
+Display:
+- Participant avatars.
+- Usernames.
+- Event points.
+- Rankings.
+- Current user's position.
+
+PAGE 23 — Event History
+
+Display previously joined events, completion status, and rewards earned.
+
+### SECTION E — STORE
+
+PAGE 24 — Store Home
+
+Create a premium cosmetic store inspired by Discord Nitro and gaming reward systems.
+
+Display:
+- Available BeFree Coins.
+- Featured products.
+- New items.
+- Popular items.
+- Product categories.
+
+PAGE 25 — Avatar Store
+
+Display collectible avatars.
+
+PAGE 26 — Banner Store
+
+Display customizable profile banners and cover images.
+
+PAGE 27 — Decorations Store
+
+Display:
+- Avatar frames.
+- Profile borders.
+- Decorations.
+- Visual effects.
+
+PAGE 28 — Badge Store
+
+Display special cosmetic badges and collectible achievements.
+
+PAGE 29 — Item Details
+
+Display:
+- Large product preview.
+- Product name.
+- Description.
+- Coin price.
+- Purchase button.
+- Owned status.
+
+PAGE 30 — Inventory
+
+Display all purchased items.
+
+Allow users to:
+- View owned items.
+- Equip items.
+- Unequip items.
+- Preview profile customization.
+
+### SECTION F — PROFILE
+
+PAGE 31 — Profile Overview
+
+Display:
+- Customizable profile banner.
+- User avatar.
+- Equipped avatar decoration.
+- Username.
+- User description.
+- Current level.
+- XP progress.
+- Coin balance.
+- Current streak.
+- Best streak.
+- Achievement badges.
+- Recent achievements.
+- Edit profile button.
+- Settings button.
+
+PAGE 32 — Edit Profile
+
+Allow users to change:
+- Username.
+- Profile description.
+- Personal information.
+- Avatar.
+
+PAGE 33 — Customize Profile
+
+Allow users to customize:
+- Avatar.
+- Banner.
+- Avatar frame.
+- Profile decorations.
+- Displayed badges.
+
+Include a live profile preview.
+
+PAGE 34 — Achievements
+
+Display unlocked and locked achievements.
+
+Examples:
+- First Day.
+- 3-Day Streak.
+- 7-Day Streak.
+- 30-Day Streak.
+- 60-Day Streak.
+- 100-Day Streak.
+- Challenge Master.
+- Consistency Champion.
+
+PAGE 35 — Levels and Progression
+
+Create ten progression levels:
+
+1. Starter — Day 1.
+2. Beginner — 3 days.
+3. Intermediate — 7 days.
+4. Advanced — 15 days.
+5. Pro — 30 days.
+6. Legend — 60 days.
+7. Master — 90 days.
+8. Elite — 120 days.
+9. Champion — 180 days.
+10. Unstoppable — 365 days.
+
+Display current level, progress, next milestone, and locked achievements.
+
+PAGE 36 — Statistics and Insights
+
+Display:
+- Current streak.
+- Best streak.
+- Total successful days.
+- Total unsuccessful days.
+- Monthly completion rate.
+- Weekly consistency.
+- Total completed challenges.
+- Total XP.
+- Monthly calendar.
+- Weekly progress chart.
+- Monthly progress chart.
+
+Use simple and clean visualizations.
+
+PAGE 37 — Settings
+
+Include:
+- Account information.
+- Connected Google account.
+- Edit profile.
+- Notifications.
+- Daily reminder.
+- Language.
+- Appearance.
+- Privacy.
+- Data export.
+- Sign out.
+- Delete account.
+
+### SECTION G — ADDITIONAL SCREENS
+
+PAGE 38 — Notification Center
+All reminders, achievements, challenge updates, and event announcements.
+
+PAGE 39 — Coin History
+Display earned and spent BeFree Coins.
+
+PAGE 40 — XP History
+Display XP earned through challenges and achievements.
+
+PAGE 41 — Reward Unlocked
+A simple celebration screen when the user unlocks a new item, badge, or level.
+
+PAGE 42 — Search
+Search for events, challenges, and cosmetic store products.
+
+PAGE 43 — Help and Support
+FAQs, contact support, and report a problem.
+
+PAGE 44 — Privacy and Security
+Account privacy, security, and data management.
+
+PAGE 45 — About BeFree
+Application information, version, terms, and privacy policy.
+
+## 5. STREAK AND GAMIFICATION SYSTEM
+
+The flame is the central symbol of BeFree.
+
+Streak rules:
+- One successful day adds one day to the streak.
+- Consecutive successful days increase the current streak.
+- An unsuccessful day breaks the current streak.
+- Best streak is preserved.
+- Historical calendar records remain available.
+
+XP and coins:
+- Users earn XP for completing challenges.
+- Users earn coins for challenges, achievements, and events.
+- Coins can be spent on cosmetic items.
+- Levels unlock as users progress.
+
+Keep streak progress separate from Physical, Mental, and Soul challenge completion.
+
+Cosmetic purchases must never affect streak calculations or challenge performance.
+
+## 6. USER EXPERIENCE REQUIREMENTS
+
+- Make navigation intuitive.
+- Keep important actions accessible in one tap.
+- Use simple and understandable language.
+- Prevent duplicate daily check-ins.
+- Provide clear feedback after successful actions.
+- Use confirmation for important actions.
+- Include loading states.
+- Include empty states.
+- Include error states.
+- Include offline handling where appropriate.
+- Make the application accessible.
+- Support different mobile screen sizes.
+- Maintain consistent design components.
+- Avoid clutter and unnecessary information.
+- Never use shame-based language when a user misses a day.
+
+## 7. TECHNICAL CONTEXT
+
+The existing application uses:
+- Flutter for mobile development.
+- Supabase for authentication and backend.
+- Supabase PostgreSQL for data storage.
+
+Preserve the existing application architecture where possible.
+
+Use:
+- Supabase Authentication for Google OAuth.
+- User profiles for customization.
+- Database records for daily check-ins.
+- Separate challenge records.
+- Event participation records.
+- Cosmetic product inventory.
+- Secure server-side reward and purchase validation.
+
+All streak and statistics values must be calculated from real user data.
+
+## 8. FINAL DESIGN DELIVERABLES
+
+Create:
+
+1. Complete design system.
+2. Reusable UI component library.
+3. All 45 screens.
+4. Five-tab navigation system.
+5. Authentication flow.
+6. Daily check-in flow.
+7. Streak and calendar system.
+8. Challenge management.
+9. Events and participation.
+10. Cosmetic store and inventory.
+11. Profile customization.
+12. Statistics and achievements.
+13. Notifications and settings.
+14. Interactive prototype with connected navigation.
+15. Empty, loading, success, and error states.
+
+IMPORTANT FINAL INSTRUCTION:
+
+This project is a redesign and evolution of an existing V1 application, not a completely unrelated new application.
+
+Preserve its original core functionality while modernizing the visual design and introducing the new features.
+
+The final result must feel like a premium production-ready mobile application.
+
+BeFree should feel as simple as Apple, as motivating as Duolingo, and as customizable as Discord.
+
+The main objective is to make personal growth simple, rewarding, and sustainable.
