@@ -67,6 +67,8 @@ class ProfileScreen extends ConsumerWidget {
             decoItem: eq['decoration'],
             animItem: eq['animation'],
             badges: store.equippedBadges(),
+            rank: store.streakLevel(),
+            lang: lang,
           ),
           const SizedBox(height: 16),
           Row(children: [
@@ -99,6 +101,29 @@ class ProfileScreen extends ConsumerWidget {
               Bar(value: inLevel / need, height: 12),
             ]),
           ),
+          const SizedBox(height: 12),
+          // ---- Rank card ----
+          Builder(builder: (context) {
+            final rank = store.streakLevel();
+            if (rank == null) return const SizedBox.shrink();
+            final rankName = loc(rank, 'name', lang);
+            final rankImgPath = rankImagePath(rank['name_en']?.toString());
+            return Surface(
+              filled: true,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(children: [
+                Image.asset(rankImgPath, width: 56, height: 56, fit: BoxFit.contain,
+                    errorBuilder: (_, __, ___) => const Icon(Icons.military_tech, size: 40)),
+                const SizedBox(width: 14),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(t('rank'), style: TextStyle(fontSize: 12, color: c.text2, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  Text(rankName, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFFD97706))),
+                  Text('${info['current']} ${t('streak')}', style: TextStyle(fontSize: 12, color: c.text2)),
+                ])),
+              ]),
+            );
+          }),
           const SizedBox(height: 12),
           Row(children: [
             stat(Lu.coins, fmt(store.coins), t('coins')),
@@ -225,9 +250,14 @@ class _EditProfileState extends ConsumerState<EditProfileScreen> {
               child: Container(
                 width: 56,
                 height: 56,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: c.soft, shape: BoxShape.circle, border: Border.all(color: a == _avatar ? c.green : Colors.transparent, width: 3)),
-                child: Text(a, style: const TextStyle(fontSize: 26)),
+                decoration: BoxDecoration(
+                    color: c.soft,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: a == _avatar ? c.green : Colors.transparent, width: 3)),
+                child: ClipOval(
+                  child: Image.asset(a, fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => const Icon(Icons.person, size: 28)),
+                ),
               ),
             ),
         ]),

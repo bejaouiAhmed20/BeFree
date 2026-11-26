@@ -69,8 +69,22 @@ const moods = <String, String>{
   'sad': '😔',
 };
 
-/// Free starter avatars (the store sells more).
-const freeAvatars = <String>['🙂', '😎', '🌱', '🔥', '🦁', '🐼', '🦊', '🌙'];
+/// Free starter avatars — image asset paths from assets/images/avatars/free/.
+const freeAvatars = <String>[
+  'assets/images/avatars/free/man.png',
+  'assets/images/avatars/free/woman.png',
+];
+
+/// Returns true when an avatar string is an asset path (not a legacy emoji).
+bool isAvatarAsset(String? a) => a != null && a.startsWith('assets/');
+
+/// Rank image asset path for the given streak level name (e.g. "Starter").
+String rankImagePath(String? levelName) {
+  if (levelName == null || levelName.isEmpty) return 'assets/images/ranks/Starter.png';
+  // Capitalise first letter to match file names.
+  final name = levelName[0].toUpperCase() + levelName.substring(1);
+  return 'assets/images/ranks/$name.png';
+}
 
 const categories = <String>['physical', 'mental', 'soul'];
 const frequencies = <String>['daily', 'weekly', 'monthly'];

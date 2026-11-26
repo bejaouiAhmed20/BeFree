@@ -24,6 +24,8 @@ flutter:
   assets:
     - assets/catalog.json
     - assets/logo/
+    - assets/images/avatars/free/
+    - assets/images/ranks/
     - assets/images/banners/rare/
     - assets/images/banners/epic/
     - assets/images/banners/lagendary/

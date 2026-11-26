@@ -7,7 +7,7 @@ import '../providers.dart';
 import '../screens/misc.dart';
 import 'common.dart';
 
-/// Top row of the main tabs: logo + title, coin balance, search and notifications.
+/// Top row of the main tabs: logo + title, coin balance and notifications.
 class TopBar extends ConsumerWidget {
   const TopBar({super.key, required this.title});
   final String title;
@@ -30,7 +30,6 @@ class TopBar extends ConsumerWidget {
         const SizedBox(width: 10),
         Expanded(child: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis)),
         Pill(icon: Lu.coins, label: fmt(store.coins), color: const Color(0xFFB45309), bg: const Color(0x1FF59E0B), onTap: () => push(context, const CoinHistoryScreen())),
-        IconButton(tooltip: ref.read(trProvider)('search'), icon: const Icon(Lu.search, size: 22), onPressed: () => push(context, const SearchScreen())),
         Stack(clipBehavior: Clip.none, children: [
           IconButton(tooltip: ref.read(trProvider)('notification_center'), icon: const Icon(Lu.bell, size: 22), onPressed: () => push(context, const NotificationCenterScreen())),
           if (unread > 0)

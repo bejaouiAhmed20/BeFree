@@ -6,6 +6,7 @@ import '../core/util.dart';
 import '../providers.dart';
 import '../widgets/common.dart';
 import '../widgets/topbar.dart';
+import '../widgets/visuals.dart';
 import 'challenges.dart';
 import 'daily.dart';
 import 'events.dart';
@@ -57,7 +58,19 @@ class HomeScreen extends ConsumerWidget {
         child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
           Text(greet, style: TextStyle(fontSize: 14, color: c.text2, fontWeight: FontWeight.w600)),
           const SizedBox(height: 2),
-          Text(name.isEmpty ? '👋' : '$name 👋', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
+          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            Flexible(
+              child: Text(
+                name.isEmpty ? '👋' : '$name 👋',
+                style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            if (store.streakLevel() != null) ...[
+              const SizedBox(width: 8),
+              RankBadge(rank: store.streakLevel(), lang: lang, iconSize: 28, fontSize: 13),
+            ],
+          ]),
           const SizedBox(height: 16),
 
           // ---- streak

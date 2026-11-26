@@ -408,9 +408,6 @@ class AppStore {
     return out;
   }
 
-  /// Every challenge (built-in and custom), for search.
-  List<Json> allChallenges() => _allChallenges();
-
   Json? challenge(Object id) {
     for (final c in _allChallenges()) {
       if (c['id'] == id) return c;

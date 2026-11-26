@@ -8,6 +8,7 @@ import '../core/theme.dart';
 import '../core/util.dart';
 import '../providers.dart';
 import '../widgets/common.dart';
+import '../widgets/visuals.dart';
 import 'profile.dart';
 
 Widget _group(BuildContext context, List<Widget> children) {
@@ -29,11 +30,14 @@ class SettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(revProvider);
     final t = ref.watch(trProvider);
+    final lang = ref.watch(langProvider);
     final c = BF.of(context);
     final s = ref.watch(settingsProvider);
     final n = ref.read(settingsProvider.notifier);
     final store = ref.read(storeProvider);
+    final rank = store.streakLevel();
 
     return Scaffold(
       appBar: BFAppBar(title: t('settings')),
@@ -42,7 +46,19 @@ class SettingsScreen extends ConsumerWidget {
         _group(context, [
           ListTile(
             leading: const Icon(Lu.userRound),
-            title: Text((store.profile['username'] ?? '').toString(), style: const TextStyle(fontWeight: FontWeight.w700)),
+            title: Row(children: [
+              Flexible(
+                child: Text(
+                  (store.profile['username'] ?? '').toString(),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (rank != null) ...[
+                const SizedBox(width: 8),
+                RankBadge(rank: rank, lang: lang, iconSize: 22, fontSize: 12),
+              ],
+            ]),
             subtitle: Text(t('local_profile_note')),
             isThreeLine: true,
           ),

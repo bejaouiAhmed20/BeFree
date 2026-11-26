@@ -1,0 +1,160 @@
+        {
+          "type": "daily_checklist",
+          "target": 26,
+          "unit": "days",
+          "description": "Complete the event action on at least 26 days."
+        }
+      ],
+      "rewards": {
+        "xp": 450,
+        "coins": 130,
+        "badge_id": "badge_consistency_month"
+      },
+      "leaderboard_enabled": false,
+      "max_participants": null
+    },
+    {
+      "id": "evt_005",
+      "slug": "move-every-day",
+      "title": "Move Every Day",
+      "description": "Make movement part of your week with walking, stretching, or another suitable activity.",
+      "category": "physical",
+      "duration_days": 7,
+      "participation_type": "individual",
+      "difficulty": "beginner",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "lime_motion",
+      "requirements": [
+        {
+          "type": "activity_days",
+          "target": 5,
+          "unit": "days",
+          "description": "Log at least 10 minutes of suitable movement on five days."
+        }
+      ],
+      "rewards": {
+        "xp": 110,
+        "coins": 32,
+        "badge_id": "badge_move_every_day"
+      },
+      "leaderboard_enabled": false,
+      "max_participants": null
+    },
+    {
+      "id": "evt_006",
+      "slug": "reading-sprint",
+      "title": "Reading Sprint",
+      "description": "Make time for reading and learning in short, manageable sessions.",
+      "category": "mental",
+      "duration_days": 14,
+      "participation_type": "individual",
+      "difficulty": "beginner",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "navy_book",
+      "requirements": [
+        {
+          "type": "accumulated_metric",
+          "metric": "reading_minutes",
+          "target": 120,
+          "unit": "minutes"
+        }
+      ],
+      "rewards": {
+        "xp": 160,
+        "coins": 45,
+        "badge_id": "badge_reading_sprint"
+      },
+      "leaderboard_enabled": false,
+      "max_participants": null
+    },
+    {
+      "id": "evt_007",
+      "slug": "mindful-moments",
+      "title": "Mindful Moments",
+      "description": "Create a little space for reflection, prayer, mindfulness, or quiet time.",
+      "category": "soul",
+      "duration_days": 7,
+      "participation_type": "individual",
+      "difficulty": "beginner",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "soft_sage_sky",
+      "requirements": [
+        {
+          "type": "session_count",
+          "metric": "reflection_sessions",
+          "target": 5,
+          "unit": "sessions"
+        }
+      ],
+      "rewards": {
+        "xp": 100,
+        "coins": 30,
+        "badge_id": "badge_mindful_moments"
+      },
+      "leaderboard_enabled": false,
+      "max_participants": null
+    },
+    {
+      "id": "evt_008",
+      "slug": "kindness-week",
+      "title": "Kindness Week",
+      "description": "Make a positive difference through small, thoughtful actions.",
+      "category": "soul",
+      "duration_days": 7,
+      "participation_type": "community",
+      "difficulty": "beginner",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "warm_cream_green",
+      "requirements": [
+        {
+          "type": "action_count",
+          "metric": "kind_actions",
+          "target": 3,
+          "unit": "actions"
+        }
+      ],
+      "rewards": {
+        "xp": 120,
+        "coins": 35,
+        "badge_id": "badge_kindness_week"
+      },
+      "leaderboard_enabled": false,
+      "max_participants": null
+    },
+    {
+      "id": "evt_009",
+      "slug": "no-distraction-week",
+      "title": "Focus Without Distractions",
+      "description": "Protect focused time by setting aside short periods without recreational screen use.",
+      "category": "mental",
+      "duration_days": 7,
+      "participation_type": "individual",
+      "difficulty": "intermediate",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "midnight_focus",
+      "requirements": [
+        {
+          "type": "session_count",
+          "metric": "focus_sessions",
+          "target": 5,
+          "unit": "sessions"
+        }
+      ],
+      "rewards": {
+        "xp": 130,
+        "coins": 38,
+        "badge_id": "badge_deep_focus"
+      },
+      "leaderboard_enabled": false,
+      "max_participants": null
+    },

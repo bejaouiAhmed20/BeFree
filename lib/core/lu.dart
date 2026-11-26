@@ -25,7 +25,6 @@ class Lu {
   static const IconData image = IconData(0xe0f6, fontFamily: 'Lucide');
   static const IconData lock = IconData(0xe10b, fontFamily: 'Lucide');
   static const IconData pencil = IconData(0xe1f9, fontFamily: 'Lucide');
-  static const IconData search = IconData(0xe151, fontFamily: 'Lucide');
   static const IconData plus = IconData(0xe13d, fontFamily: 'Lucide');
   static const IconData chevronRight = IconData(0xe06f, fontFamily: 'Lucide');
   static const IconData chevronLeft = IconData(0xe06e, fontFamily: 'Lucide');
@@ -100,7 +99,6 @@ const Map<String, IconData> luByName = <String, IconData>{
   'image': Lu.image,
   'lock': Lu.lock,
   'pencil': Lu.pencil,
-  'search': Lu.search,
   'plus': Lu.plus,
   'chevron-right': Lu.chevronRight,
   'chevron-left': Lu.chevronLeft,

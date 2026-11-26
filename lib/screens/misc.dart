@@ -5,9 +5,6 @@ import '../core/theme.dart';
 import '../core/util.dart';
 import '../providers.dart';
 import '../widgets/common.dart';
-import 'challenges.dart';
-import 'events.dart';
-import 'store_screen.dart';
 
 String _stamp(String iso) {
   final d = DateTime.parse(iso).toLocal();
@@ -167,78 +164,5 @@ class XpHistoryScreen extends ConsumerWidget {
     final t = ref.watch(trProvider);
     final store = ref.read(storeProvider);
     return Scaffold(appBar: BFAppBar(title: t('xp_history')), body: _HistoryList(rows: store.xpTransactions(), unit: 'XP', icon: Lu.zap));
-  }
-}
-
-// ============================================================================ search
-class SearchScreen extends ConsumerStatefulWidget {
-  const SearchScreen({super.key});
-  @override
-  ConsumerState<SearchScreen> createState() => _SearchState();
-}
-
-class _SearchState extends ConsumerState<SearchScreen> {
-  final _q = TextEditingController();
-
-  @override
-  void dispose() {
-    _q.dispose();
-    super.dispose();
-  }
-
-  bool _hit(Json m, String base, String q) {
-    for (final l in const ['en', 'ar']) {
-      final v = m['${base}_$l'];
-      if (v is String && v.toLowerCase().contains(q)) return true;
-    }
-    return false;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    ref.watch(revProvider);
-    final t = ref.watch(trProvider);
-    final lang = ref.watch(langProvider);
-    final c = BF.of(context);
-    final store = ref.read(storeProvider);
-    final q = _q.text.trim().toLowerCase();
-
-    final ch = q.isEmpty ? <Json>[] : store.allChallenges().where((x) => _hit(x, 'title', q)).toList();
-    final ev = q.isEmpty ? <Json>[] : store.events().where((x) => _hit(x, 'title', q)).toList();
-    final it = q.isEmpty ? <Json>[] : store.shopItems().where((x) => _hit(x, 'name', q)).toList();
-
-    Widget row(IconData icon, String title, String sub, Widget page) => Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Surface(
-            onTap: () => push(context, page),
-            padding: const EdgeInsets.all(12),
-            child: Row(children: [
-              IconTile(icon: icon, size: 40),
-              const SizedBox(width: 12),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontWeight: FontWeight.w700)), Text(sub, style: TextStyle(fontSize: 12, color: c.text2))])),
-              Icon(chevron(context), color: c.text2),
-            ]),
-          ),
-        );
-
-    return Scaffold(
-      appBar: BFAppBar(title: t('search')),
-      body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 32), children: [
-        TextField(
-          controller: _q,
-          autofocus: true,
-          onChanged: (_) => setState(() {}),
-          decoration: InputDecoration(hintText: t('search_hint'), prefixIcon: const Icon(Lu.search, size: 20)),
-        ),
-        const SizedBox(height: 8),
-        if (q.isNotEmpty && ch.isEmpty && ev.isEmpty && it.isEmpty) EmptyState(icon: Lu.search, text: t('no_results')),
-        if (ch.isNotEmpty) SectionHeader(t('challenges')),
-        for (final x in ch) row(categoryIcon(x['category'] as String), loc(x, 'title', lang), t(x['frequency'] as String), ChallengeDetailScreen(challengeId: x['id'] as Object)),
-        if (ev.isNotEmpty) SectionHeader(t('events')),
-        for (final x in ev) row(luIcon(x['icon']?.toString()), loc(x, 'title', lang), '${x['duration_days']} ${t('n_days')}', EventDetailScreen(eventId: x['id'] as int)),
-        if (it.isNotEmpty) SectionHeader(t('store')),
-        for (final x in it) row(Lu.shoppingBag, loc(x, 'name', lang), '${fmt(x['price'] as num)} ${t('coins')}', ItemDetailScreen(itemId: x['id'] as int)),
-      ]),
-    );
   }
 }

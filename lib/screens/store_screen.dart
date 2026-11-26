@@ -85,7 +85,8 @@ class _StoreState extends ConsumerState<StoreScreen> {
     List<Json> byCat(int i) {
       switch (i) {
         case 1:
-          return all.where((x) => x['category'] == 'avatar').toList();
+          // Avatars tab → Coming Soon (no items to show)
+          return <Json>[];
         case 2:
           return all.where((x) => x['category'] == 'banner').toList();
         case 3:
@@ -93,12 +94,13 @@ class _StoreState extends ConsumerState<StoreScreen> {
         case 4:
           return all.where((x) => x['category'] == 'badge').toList();
         default:
-          return all;
+          // "All" tab: exclude avatar category
+          return all.where((x) => x['category'] != 'avatar').toList();
       }
     }
 
     Widget hList(String title, String tag) {
-      final items = all.where((x) => x['tag'] == tag).toList();
+      final items = all.where((x) => x['tag'] == tag && x['category'] != 'avatar').toList();
       if (items.isEmpty) return const SizedBox.shrink();
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SectionHeader(title),
@@ -139,22 +141,37 @@ class _StoreState extends ConsumerState<StoreScreen> {
           ),
           const SizedBox(height: 14),
           FilterChips(labels: [t('all'), t('avatars'), t('banners'), t('decorations'), t('badges')], index: _cat, onChanged: (i) => setState(() => _cat = i)),
-          if (_cat == 0) ...[
-            hList(t('featured'), 'featured'),
-            hList(t('new_items'), 'new'),
-            hList(t('popular'), 'popular'),
-            SectionHeader(t('all')),
-          ] else
-            const SizedBox(height: 12),
-          GridView.count(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 2,
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: .82,
-            children: [for (final x in list) _ItemCard(item: x, owned: owned.contains(x['id']))],
-          ),
+          // Avatars tab → Coming Soon banner
+          if (_cat == 1) ...[
+            const SizedBox(height: 24),
+            Center(
+              child: Column(children: [
+                Icon(Lu.clock, size: 56, color: c.text2),
+                const SizedBox(height: 14),
+                Text('Coming Soon', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: c.text)),
+                const SizedBox(height: 8),
+                Text('More avatars are on the way.\nStay tuned!',
+                    textAlign: TextAlign.center, style: TextStyle(color: c.text2, fontSize: 14, height: 1.5)),
+              ]),
+            ),
+          ] else ...[
+            if (_cat == 0) ...[
+              hList(t('featured'), 'featured'),
+              hList(t('new_items'), 'new'),
+              hList(t('popular'), 'popular'),
+              SectionHeader(t('all')),
+            ] else
+              const SizedBox(height: 12),
+            GridView.count(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: .82,
+              children: [for (final x in list) _ItemCard(item: x, owned: owned.contains(x['id']))],
+            ),
+          ],
           const SizedBox(height: 14),
           Text(t('store_note'), style: TextStyle(color: c.text2, fontSize: 12)),
         ]),
@@ -302,13 +319,17 @@ class InventoryScreen extends ConsumerWidget {
           child: Container(
             width: 56,
             height: 56,
-            alignment: Alignment.center,
             decoration: BoxDecoration(
               color: c.soft,
               shape: BoxShape.circle,
-              border: Border.all(color: eq['avatar'] == null && prof['avatar'] == a ? c.green : Colors.transparent, width: 3),
+              border: Border.all(
+                  color: eq['avatar'] == null && prof['avatar'] == a ? c.green : Colors.transparent,
+                  width: 3),
             ),
-            child: Text(a, style: const TextStyle(fontSize: 26)),
+            child: ClipOval(
+              child: Image.asset(a, fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const Icon(Icons.person, size: 28)),
+            ),
           ),
         ),
     ];
@@ -327,6 +348,8 @@ class InventoryScreen extends ConsumerWidget {
           decoItem: eq['decoration'],
           animItem: eq['animation'],
           badges: badges,
+          rank: store.streakLevel(),
+          lang: lang,
           forceAnimate: true,
         ),
         const SizedBox(height: 8),

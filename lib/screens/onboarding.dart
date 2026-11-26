@@ -144,13 +144,15 @@ class _OnboardingState extends ConsumerState<OnboardingScreen> {
                 child: Container(
                   width: 58,
                   height: 58,
-                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: c.soft,
                     shape: BoxShape.circle,
                     border: Border.all(color: a == _avatar ? c.green : Colors.transparent, width: 3),
                   ),
-                  child: Text(a, style: const TextStyle(fontSize: 28)),
+                  child: ClipOval(
+                    child: Image.asset(a, fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const Icon(Icons.person, size: 28)),
+                  ),
                 ),
               ),
           ]),

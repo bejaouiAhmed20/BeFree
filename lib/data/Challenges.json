@@ -1,0 +1,128 @@
+            "unit": "min",
+            "xp": 15,
+            "coins": 4
+          },
+          {
+            "id": "sou_d_002",
+            "title": "Gratitude Note",
+            "description": "Write down one thing you are grateful for today.",
+            "metric": "gratitude_notes",
+            "target": 1,
+            "unit": "note",
+            "xp": 10,
+            "coins": 3
+          },
+          {
+            "id": "sou_d_003",
+            "title": "Kind Action",
+            "description": "Do one thoughtful or helpful thing for someone.",
+            "metric": "kind_actions",
+            "target": 1,
+            "unit": "action",
+            "xp": 15,
+            "coins": 4
+          },
+          {
+            "id": "sou_d_004",
+            "title": "Time in Nature",
+            "description": "Spend 10 minutes outdoors or noticing the natural world.",
+            "metric": "nature_minutes",
+            "target": 10,
+            "unit": "min",
+            "xp": 15,
+            "coins": 4
+          },
+          {
+            "id": "sou_d_005",
+            "title": "Connect with Someone",
+            "description": "Have a meaningful conversation or check in with someone you care about.",
+            "metric": "connections",
+            "target": 1,
+            "unit": "connection",
+            "xp": 15,
+            "coins": 4
+          }
+        ],
+        "weekly": [
+          {
+            "id": "sou_w_001",
+            "title": "Gratitude Practice",
+            "description": "Write a gratitude note on five days this week.",
+            "metric": "gratitude_days",
+            "target": 5,
+            "unit": "days",
+            "xp": 50,
+            "coins": 15
+          },
+          {
+            "id": "sou_w_002",
+            "title": "Mindful Moments",
+            "description": "Complete four reflection, prayer, or mindfulness sessions.",
+            "metric": "reflection_sessions",
+            "target": 4,
+            "unit": "sessions",
+            "xp": 50,
+            "coins": 15
+          },
+          {
+            "id": "sou_w_003",
+            "title": "Acts of Kindness",
+            "description": "Complete three thoughtful actions for other people.",
+            "metric": "kind_actions",
+            "target": 3,
+            "unit": "actions",
+            "xp": 55,
+            "coins": 16
+          },
+          {
+            "id": "sou_w_004",
+            "title": "Reconnect",
+            "description": "Reach out meaningfully to two friends or family members.",
+            "metric": "connections",
+            "target": 2,
+            "unit": "connections",
+            "xp": 45,
+            "coins": 14
+          }
+        ],
+        "monthly": [
+          {
+            "id": "sou_m_001",
+            "title": "A Month of Gratitude",
+            "description": "Write gratitude notes on 20 days this month.",
+            "metric": "gratitude_days",
+            "target": 20,
+            "unit": "days",
+            "xp": 150,
+            "coins": 45
+          },
+          {
+            "id": "sou_m_002",
+            "title": "Reflection Routine",
+            "description": "Complete 16 quiet reflection, prayer, or mindfulness sessions.",
+            "metric": "reflection_sessions",
+            "target": 16,
+            "unit": "sessions",
+            "xp": 160,
+            "coins": 48
+          },
+          {
+            "id": "sou_m_003",
+            "title": "Spread Kindness",
+            "description": "Complete 10 thoughtful actions for others this month.",
+            "metric": "kind_actions",
+            "target": 10,
+            "unit": "actions",
+            "xp": 160,
+            "coins": 48
+          },
+          {
+            "id": "sou_m_004",
+            "title": "Strengthen Connections",
+            "description": "Spend meaningful time with friends, family, or your community on eight occasions.",
+            "metric": "connection_sessions",
+            "target": 8,
+            "unit": "occasions",
+            "xp": 150,
+            "coins": 45
+          }

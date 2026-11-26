@@ -125,7 +125,7 @@ class _FxOverlayState extends State<FxOverlay> with SingleTickerProviderStateMix
   }
 }
 
-/// Avatar with optional store avatar, frame and effect. [emoji] is the free starter avatar.
+/// Avatar with optional store avatar, frame and effect. [emoji] is now an asset path for the free avatar image.
 class AvatarView extends ConsumerWidget {
   const AvatarView({
     super.key,
@@ -156,17 +156,38 @@ class AvatarView extends ConsumerWidget {
     Widget inner;
     if (av != null) {
       final d = (av['asset_data'] as Map?) ?? {};
-      inner = Container(
-        color: hexColor((d['bg'] ?? '#455A64').toString()),
-        alignment: Alignment.center,
-        child: Text((d['emoji'] ?? '🙂').toString(), style: TextStyle(fontSize: size * .45)),
-      );
+      final imgPath = av['preview_url']?.toString() ??
+          (d['image'] ?? d['path'])?.toString();
+      if (imgPath != null && imgPath.isNotEmpty) {
+        inner = Image.asset(imgPath, fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Container(color: c.soft,
+                alignment: Alignment.center,
+                child: const Icon(Icons.person, size: 32)));
+      } else {
+        // Legacy store avatar with emoji + bg color
+        inner = Container(
+          color: hexColor((d['bg'] ?? '#455A64').toString()),
+          alignment: Alignment.center,
+          child: Text((d['emoji'] ?? '🙂').toString(),
+              style: TextStyle(fontSize: size * .45)),
+        );
+      }
     } else {
-      inner = Container(
-        color: c.soft,
-        alignment: Alignment.center,
-        child: Text(emoji ?? freeAvatars.first, style: TextStyle(fontSize: size * .45)),
-      );
+      // Free avatar — asset path
+      final path = emoji ?? freeAvatars.first;
+      if (isAvatarAsset(path)) {
+        inner = Image.asset(path, fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Container(color: c.soft,
+                alignment: Alignment.center,
+                child: const Icon(Icons.person, size: 32)));
+      } else {
+        // Legacy emoji fallback (should not appear after migration)
+        inner = Container(
+          color: c.soft,
+          alignment: Alignment.center,
+          child: Text(path, style: TextStyle(fontSize: size * .45)),
+        );
+      }
     }
 
     var ringColor = c.bg;
@@ -199,7 +220,9 @@ class AvatarView extends ConsumerWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(color: ringColor, width: ringW),
-            boxShadow: glow ? [BoxShadow(color: ringColor.withOpacity(.55), blurRadius: 12, spreadRadius: 1)] : null,
+            boxShadow: glow
+                ? [BoxShadow(color: ringColor.withValues(alpha: .55), blurRadius: 12, spreadRadius: 1)]
+                : null,
           ),
           child: ClipOval(child: inner),
         ),
@@ -250,7 +273,45 @@ class ItemPreview extends StatelessWidget {
   }
 }
 
-/// Banner + avatar + name (+ badges). Used on the profile and the customize screen.
+/// Compact rank icon + localized rank name badge.
+class RankBadge extends StatelessWidget {
+  const RankBadge({
+    super.key,
+    required this.rank,
+    required this.lang,
+    this.iconSize = 26,
+    this.fontSize = 13,
+  });
+  final Json? rank;
+  final String lang;
+  final double iconSize;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = rank;
+    if (r == null) return const SizedBox.shrink();
+    final key = r['name_en']?.toString();
+    final label = loc(r, 'name', lang);
+    if (label.isEmpty) return const SizedBox.shrink();
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      Image.asset(
+        rankImagePath(key),
+        width: iconSize,
+        height: iconSize,
+        fit: BoxFit.contain,
+        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+      ),
+      const SizedBox(width: 4),
+      Text(
+        label,
+        style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.w700, color: const Color(0xFFD97706)),
+      ),
+    ]);
+  }
+}
+
+/// Banner + avatar + name (+ rank badge + badges). Used on the profile and the customize screen.
 class ProfileCard extends StatelessWidget {
   const ProfileCard({
     super.key,
@@ -262,6 +323,8 @@ class ProfileCard extends StatelessWidget {
     required this.decoItem,
     required this.animItem,
     required this.badges,
+    this.rank,
+    this.lang = 'en',
     this.forceAnimate = false,
   });
   final String name;
@@ -272,6 +335,8 @@ class ProfileCard extends StatelessWidget {
   final Json? decoItem;
   final Json? animItem;
   final List<Json> badges;
+  final Json? rank;
+  final String lang;
   final bool forceAnimate;
 
   @override
@@ -284,7 +349,18 @@ class ProfileCard extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(name, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+            // Name + rank icon on the same row
+            Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+              Expanded(
+                child: Text(name,
+                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+                    overflow: TextOverflow.ellipsis),
+              ),
+              if (rank != null) ...[
+                const SizedBox(width: 8),
+                RankBadge(rank: rank, lang: lang, iconSize: 36, fontSize: 13),
+              ],
+            ]),
             if (bio.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(bio, style: TextStyle(color: c.text2, fontSize: 14)),
@@ -300,7 +376,13 @@ class ProfileCard extends StatelessWidget {
         start: 16,
         top: 120 - 44,
         child: Consumer(builder: (context, ref, _) {
-          return AvatarView(size: 88, emoji: emoji, avatarItem: avatarItem, decoItem: decoItem, animItem: animItem, forceAnimate: forceAnimate);
+          return AvatarView(
+              size: 88,
+              emoji: emoji,
+              avatarItem: avatarItem,
+              decoItem: decoItem,
+              animItem: animItem,
+              forceAnimate: forceAnimate);
         }),
       ),
     ]);
