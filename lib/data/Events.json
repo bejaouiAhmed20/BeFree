@@ -1,3 +1,131 @@
+{
+  "app": "BeFree",
+  "schema_version": "1.0.0",
+  "description": "Reusable event templates for BeFree. Admins can schedule these events by assigning start and end dates. Joining an event does not automatically change a user's main streak.",
+  "event_rules": {
+    "statuses": [
+      "upcoming",
+      "active",
+      "completed",
+      "cancelled"
+    ],
+    "participation_types": [
+      "individual",
+      "community"
+    ],
+    "date_handling": "start_at and end_at are null in templates and must be assigned when an admin publishes an event.",
+    "rewards": "Rewards are granted once after the event completion requirements have been verified.",
+    "leaderboard": "Only events with leaderboard_enabled set to true should display participant rankings.",
+    "streak_independence": "Event progress is separate from the user's main daily check-in streak."
+  },
+  "events": [
+    {
+      "id": "evt_001",
+      "slug": "7-day-discipline",
+      "title": "7-Day Discipline Challenge",
+      "description": "Build consistency by completing one meaningful action every day for seven days.",
+      "category": "discipline",
+      "duration_days": 7,
+      "participation_type": "individual",
+      "difficulty": "beginner",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "minimal_green_calendar",
+      "requirements": [
+        {
+          "type": "daily_checklist",
+          "target": 7,
+          "unit": "days",
+          "description": "Complete the event's daily action on seven event days."
+        }
+      ],
+      "rewards": {
+        "xp": 100,
+        "coins": 30,
+        "badge_id": "badge_7_day_discipline"
+      },
+      "leaderboard_enabled": false,
+      "max_participants": null
+    },
+    {
+      "id": "evt_002",
+      "slug": "30-day-better-habits",
+      "title": "30-Day Better Habits",
+      "description": "Choose one healthy habit and practice it consistently throughout the month.",
+      "category": "habits",
+      "duration_days": 30,
+      "participation_type": "individual",
+      "difficulty": "intermediate",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "fresh_green_growth",
+      "requirements": [
+        {
+          "type": "daily_checklist",
+          "target": 24,
+          "unit": "days",
+          "description": "Complete the chosen habit on at least 24 event days."
+        }
+      ],
+      "rewards": {
+        "xp": 350,
+        "coins": 100,
+        "badge_id": "badge_better_habits"
+      },
+      "leaderboard_enabled": false,
+      "max_participants": null
+    },
+    {
+      "id": "evt_003",
+      "slug": "mind-and-body-week",
+      "title": "Mind & Body Week",
+      "description": "Balance movement and focused learning with small daily actions.",
+      "category": "balanced_growth",
+      "duration_days": 7,
+      "participation_type": "individual",
+      "difficulty": "beginner",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "blue_green_balance",
+      "requirements": [
+        {
+          "type": "category_tasks",
+          "category": "physical",
+          "target": 3,
+          "unit": "completions"
+        },
+        {
+          "type": "category_tasks",
+          "category": "mental",
+          "target": 3,
+          "unit": "completions"
+        }
+      ],
+      "rewards": {
+        "xp": 120,
+        "coins": 35,
+        "badge_id": "badge_mind_body"
+      },
+      "leaderboard_enabled": false,
+      "max_participants": null
+    },
+    {
+      "id": "evt_004",
+      "slug": "consistency-month",
+      "title": "Consistency Month",
+      "description": "Show up regularly and build a routine that fits your real life.",
+      "category": "discipline",
+      "duration_days": 30,
+      "participation_type": "individual",
+      "difficulty": "advanced",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "deep_emerald_progress",
+      "requirements": [
         {
           "type": "daily_checklist",
           "target": 26,
@@ -158,3 +286,93 @@
       "leaderboard_enabled": false,
       "max_participants": null
     },
+    {
+      "id": "evt_010",
+      "slug": "weekend-reset",
+      "title": "Weekend Reset",
+      "description": "Use the weekend to tidy your space, review your goals, and prepare for the week ahead.",
+      "category": "lifestyle",
+      "duration_days": 2,
+      "participation_type": "individual",
+      "difficulty": "beginner",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "cream_minimal",
+      "requirements": [
+        {
+          "type": "task_count",
+          "target": 3,
+          "unit": "tasks",
+          "description": "Complete three reset tasks during the event."
+        }
+      ],
+      "rewards": {
+        "xp": 70,
+        "coins": 20,
+        "badge_id": "badge_weekend_reset"
+      },
+      "leaderboard_enabled": false,
+      "max_participants": null
+    },
+    {
+      "id": "evt_011",
+      "slug": "community-step-challenge",
+      "title": "Community Step Challenge",
+      "description": "Join other BeFree members in a friendly movement challenge. Set a personal step target that suits you.",
+      "category": "physical",
+      "duration_days": 14,
+      "participation_type": "community",
+      "difficulty": "intermediate",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "electric_blue_steps",
+      "requirements": [
+        {
+          "type": "accumulated_metric",
+          "metric": "steps",
+          "target": 50000,
+          "unit": "steps",
+          "target_is_customizable": true
+        }
+      ],
+      "rewards": {
+        "xp": 180,
+        "coins": 50,
+        "badge_id": "badge_community_steps"
+      },
+      "leaderboard_enabled": true,
+      "max_participants": null
+    },
+    {
+      "id": "evt_012",
+      "slug": "30-day-personal-growth",
+      "title": "30-Day Personal Growth",
+      "description": "Choose one goal from Physical, Mental, or Soul and make steady progress for 30 days.",
+      "category": "balanced_growth",
+      "duration_days": 30,
+      "participation_type": "community",
+      "difficulty": "intermediate",
+      "status": "template",
+      "start_at": null,
+      "end_at": null,
+      "cover_theme": "three_pathways",
+      "requirements": [
+        {
+          "type": "custom_goal_progress",
+          "target": 20,
+          "unit": "completed_days",
+          "description": "Complete your selected personal-growth action on at least 20 days."
+        }
+      ],
+      "rewards": {
+        "xp": 400,
+        "coins": 115,
+        "badge_id": "badge_personal_growth"
+      },
+      "leaderboard_enabled": true,
+      "max_participants": null
+    }
+  ]
+}

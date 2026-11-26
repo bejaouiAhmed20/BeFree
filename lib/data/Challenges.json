@@ -1,3 +1,323 @@
+{
+  "app": "BeFree",
+  "schema_version": "1.0.0",
+  "description": "Challenge library for Physical, Mental, and Soul growth. Challenge completion is tracked separately from the user's main daily streak.",
+  "rules": {
+    "frequencies": [
+      "daily",
+      "weekly",
+      "monthly"
+    ],
+    "completion": "A challenge is completed when its target is reached within its period.",
+    "streak_independence": "Completing or missing a challenge does not directly change the main BeFree streak.",
+    "rewards": {
+      "xp": "Awarded once when a challenge period is completed.",
+      "coins": "Awarded once when a challenge period is completed."
+    },
+    "customization": "Users may choose suitable targets and skip activities that do not fit their abilities, circumstances, or beliefs."
+  },
+  "categories": [
+    {
+      "id": "physical",
+      "name": "Physical",
+      "icon": "dumbbell",
+      "description": "Build movement, fitness, recovery, and healthy daily routines.",
+      "challenges": {
+        "daily": [
+          {
+            "id": "phy_d_001",
+            "title": "Daily Walk",
+            "description": "Walk for 20 minutes.",
+            "metric": "minutes",
+            "target": 20,
+            "unit": "min",
+            "xp": 20,
+            "coins": 5
+          },
+          {
+            "id": "phy_d_002",
+            "title": "Hydration Check",
+            "description": "Drink water regularly throughout the day.",
+            "metric": "water_glasses",
+            "target": 6,
+            "unit": "glasses",
+            "xp": 15,
+            "coins": 4
+          },
+          {
+            "id": "phy_d_003",
+            "title": "Move Your Body",
+            "description": "Complete 10 minutes of gentle movement or stretching.",
+            "metric": "minutes",
+            "target": 10,
+            "unit": "min",
+            "xp": 15,
+            "coins": 4
+          },
+          {
+            "id": "phy_d_004",
+            "title": "Take the Stairs",
+            "description": "Choose stairs instead of an elevator when practical and safe.",
+            "metric": "stairs_sessions",
+            "target": 1,
+            "unit": "session",
+            "xp": 10,
+            "coins": 3
+          },
+          {
+            "id": "phy_d_005",
+            "title": "Sleep Routine",
+            "description": "Set aside time for a consistent wind-down routine before bed.",
+            "metric": "wind_down",
+            "target": 1,
+            "unit": "routine",
+            "xp": 20,
+            "coins": 5
+          }
+        ],
+        "weekly": [
+          {
+            "id": "phy_w_001",
+            "title": "Three Active Days",
+            "description": "Do at least 20 minutes of physical activity on three days this week.",
+            "metric": "active_days",
+            "target": 3,
+            "unit": "days",
+            "xp": 60,
+            "coins": 18
+          },
+          {
+            "id": "phy_w_002",
+            "title": "Weekly Walking Goal",
+            "description": "Accumulate 120 minutes of walking this week.",
+            "metric": "minutes_walked",
+            "target": 120,
+            "unit": "min",
+            "xp": 55,
+            "coins": 16
+          },
+          {
+            "id": "phy_w_003",
+            "title": "Stretch and Recover",
+            "description": "Complete three short stretching or mobility sessions.",
+            "metric": "mobility_sessions",
+            "target": 3,
+            "unit": "sessions",
+            "xp": 45,
+            "coins": 14
+          },
+          {
+            "id": "phy_w_004",
+            "title": "Try a New Activity",
+            "description": "Try one safe physical activity you do not usually do.",
+            "metric": "new_activities",
+            "target": 1,
+            "unit": "activity",
+            "xp": 40,
+            "coins": 12
+          }
+        ],
+        "monthly": [
+          {
+            "id": "phy_m_001",
+            "title": "Move More This Month",
+            "description": "Complete 12 days with at least 20 minutes of physical activity.",
+            "metric": "active_days",
+            "target": 12,
+            "unit": "days",
+            "xp": 180,
+            "coins": 55
+          },
+          {
+            "id": "phy_m_002",
+            "title": "Walking Month",
+            "description": "Accumulate 600 minutes of walking this month.",
+            "metric": "minutes_walked",
+            "target": 600,
+            "unit": "min",
+            "xp": 160,
+            "coins": 48
+          },
+          {
+            "id": "phy_m_003",
+            "title": "Build a Workout Routine",
+            "description": "Complete eight workouts or exercise sessions this month.",
+            "metric": "workout_sessions",
+            "target": 8,
+            "unit": "sessions",
+            "xp": 170,
+            "coins": 50
+          },
+          {
+            "id": "phy_m_004",
+            "title": "Recovery Matters",
+            "description": "Complete 12 gentle mobility or stretching sessions this month.",
+            "metric": "mobility_sessions",
+            "target": 12,
+            "unit": "sessions",
+            "xp": 140,
+            "coins": 42
+          }
+        ]
+      }
+    },
+    {
+      "id": "mental",
+      "name": "Mental",
+      "icon": "brain",
+      "description": "Strengthen focus, learning, creativity, and personal organization.",
+      "challenges": {
+        "daily": [
+          {
+            "id": "men_d_001",
+            "title": "Read a Little",
+            "description": "Read a book or useful article for 15 minutes.",
+            "metric": "reading_minutes",
+            "target": 15,
+            "unit": "min",
+            "xp": 20,
+            "coins": 5
+          },
+          {
+            "id": "men_d_002",
+            "title": "Focused Session",
+            "description": "Complete one 25-minute focused work or study session.",
+            "metric": "focus_sessions",
+            "target": 1,
+            "unit": "session",
+            "xp": 20,
+            "coins": 5
+          },
+          {
+            "id": "men_d_003",
+            "title": "Learn Something",
+            "description": "Spend 15 minutes learning a skill or new topic.",
+            "metric": "learning_minutes",
+            "target": 15,
+            "unit": "min",
+            "xp": 20,
+            "coins": 5
+          },
+          {
+            "id": "men_d_004",
+            "title": "Plan Tomorrow",
+            "description": "Write down your three most important tasks for tomorrow.",
+            "metric": "plans_created",
+            "target": 1,
+            "unit": "plan",
+            "xp": 10,
+            "coins": 3
+          },
+          {
+            "id": "men_d_005",
+            "title": "Screen Break",
+            "description": "Take one intentional 30-minute break from recreational screens.",
+            "metric": "screen_break_minutes",
+            "target": 30,
+            "unit": "min",
+            "xp": 15,
+            "coins": 4
+          }
+        ],
+        "weekly": [
+          {
+            "id": "men_w_001",
+            "title": "Reading Habit",
+            "description": "Read for a total of 90 minutes this week.",
+            "metric": "reading_minutes",
+            "target": 90,
+            "unit": "min",
+            "xp": 60,
+            "coins": 18
+          },
+          {
+            "id": "men_w_002",
+            "title": "Deep Focus",
+            "description": "Complete five focused work or study sessions.",
+            "metric": "focus_sessions",
+            "target": 5,
+            "unit": "sessions",
+            "xp": 65,
+            "coins": 20
+          },
+          {
+            "id": "men_w_003",
+            "title": "Learn and Practice",
+            "description": "Spend 120 minutes learning or practicing a skill.",
+            "metric": "learning_minutes",
+            "target": 120,
+            "unit": "min",
+            "xp": 65,
+            "coins": 20
+          },
+          {
+            "id": "men_w_004",
+            "title": "Weekly Reflection",
+            "description": "Write one short review of what went well and what to improve.",
+            "metric": "reflections",
+            "target": 1,
+            "unit": "reflection",
+            "xp": 35,
+            "coins": 10
+          }
+        ],
+        "monthly": [
+          {
+            "id": "men_m_001",
+            "title": "Finish a Book",
+            "description": "Finish one book or a substantial learning resource this month.",
+            "metric": "resources_completed",
+            "target": 1,
+            "unit": "resource",
+            "xp": 180,
+            "coins": 55
+          },
+          {
+            "id": "men_m_002",
+            "title": "Build a Skill",
+            "description": "Spend 600 minutes learning or practicing one chosen skill.",
+            "metric": "learning_minutes",
+            "target": 600,
+            "unit": "min",
+            "xp": 190,
+            "coins": 58
+          },
+          {
+            "id": "men_m_003",
+            "title": "Focus Consistently",
+            "description": "Complete 16 focused work or study sessions this month.",
+            "metric": "focus_sessions",
+            "target": 16,
+            "unit": "sessions",
+            "xp": 180,
+            "coins": 55
+          },
+          {
+            "id": "men_m_004",
+            "title": "Organize Your Goals",
+            "description": "Create and review a personal goal plan four times this month.",
+            "metric": "goal_reviews",
+            "target": 4,
+            "unit": "reviews",
+            "xp": 130,
+            "coins": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "soul",
+      "name": "Soul",
+      "icon": "heart",
+      "description": "Make space for reflection, gratitude, connection, mindfulness, or personal spirituality.",
+      "challenges": {
+        "daily": [
+          {
+            "id": "sou_d_001",
+            "title": "Quiet Moment",
+            "description": "Spend five minutes in quiet reflection, prayer, or mindfulness.",
+            "metric": "reflection_minutes",
+            "target": 5,
             "unit": "min",
             "xp": 15,
             "coins": 4
@@ -126,3 +446,8 @@
             "xp": 150,
             "coins": 45
           }
+        ]
+      }
+    }
+  ]
+}
