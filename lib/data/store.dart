@@ -59,6 +59,16 @@ class AppStore {
   // ------------------------------------------------------------------ open / save
   static Future<AppStore> open() async {
     final catalog = Json.from(jsonDecode(await rootBundle.loadString('assets/catalog.json')) as Map);
+    try {
+      final chRaw = await rootBundle.loadString('lib/data/Challenges.json');
+      final chList = _parseChallengesJson(chRaw);
+      if (chList.isNotEmpty) catalog['challenges'] = chList;
+    } catch (_) {}
+    try {
+      final evRaw = await rootBundle.loadString('lib/data/Events.json');
+      final evList = _parseEventsJson(evRaw);
+      if (evList.isNotEmpty) catalog['events'] = evList;
+    } catch (_) {}
     final dir = await getApplicationDocumentsDirectory();
     final file = File('${dir.path}${Platform.pathSeparator}befree_data.json');
 
@@ -84,6 +94,111 @@ class AppStore {
     store._normalize();
     if (fresh) await store.save();
     return store;
+  }
+
+  static List<Json> _parseChallengesJson(String raw) {
+    final root = jsonDecode(raw);
+    if (root is! Map || root['categories'] is! List) return const <Json>[];
+    final out = <Json>[];
+    for (final cat in root['categories'] as List) {
+      if (cat is! Map) continue;
+      final catId = (cat['id'] ?? 'physical').toString();
+      final byFreq = cat['challenges'];
+      if (byFreq is! Map) continue;
+      for (final freq in const ['daily', 'weekly', 'monthly']) {
+        final list = byFreq[freq];
+        if (list is! List) continue;
+        for (final item in list) {
+          if (item is! Map) continue;
+          final title = (item['title_en'] ?? item['title'] ?? '').toString();
+          final desc = (item['description_en'] ?? item['description'] ?? '').toString();
+          final unit = (item['unit_en'] ?? item['unit'] ?? '').toString();
+          out.add(<String, dynamic>{
+            'id': item['id'],
+            'category': catId,
+            'frequency': freq,
+            'difficulty': (item['difficulty'] ?? 'easy').toString(),
+            'target': (item['target'] is num ? (item['target'] as num).toInt() : 1),
+            'unit_en': unit,
+            'unit_ar': (item['unit_ar'] ?? unit).toString(),
+            'title_en': title,
+            'title_ar': (item['title_ar'] ?? title).toString(),
+            'description_en': desc,
+            'description_ar': (item['description_ar'] ?? desc).toString(),
+            'xp_reward': item['xp_reward'] is num
+                ? (item['xp_reward'] as num).toInt()
+                : (item['xp'] is num ? (item['xp'] as num).toInt() : 10),
+            'coin_reward': item['coin_reward'] is num
+                ? (item['coin_reward'] as num).toInt()
+                : (item['coins'] is num ? (item['coins'] as num).toInt() : 3),
+            'is_active': item['is_active'] != false,
+          });
+        }
+      }
+    }
+    return out;
+  }
+
+  static List<Json> _parseEventsJson(String raw) {
+    final root = jsonDecode(raw);
+    if (root is! Map || root['events'] is! List) return const <Json>[];
+    const iconByCat = <String, String>{
+      'discipline': 'shield',
+      'habits': 'sprout',
+      'mindfulness': 'brain',
+      'physical': 'dumbbell',
+      'community': 'users',
+      'soul': 'heart',
+    };
+    const colorByCat = <String, String>{
+      'discipline': '#22C55E',
+      'habits': '#16A34A',
+      'mindfulness': '#0EA5E9',
+      'physical': '#F59E0B',
+      'community': '#8B5CF6',
+      'soul': '#EC4899',
+    };
+    final events = root['events'] as List;
+    final out = <Json>[];
+    for (var i = 0; i < events.length; i++) {
+      final item = events[i];
+      if (item is! Map) continue;
+      final duration = item['duration_days'] is num ? (item['duration_days'] as num).toInt() : 7;
+      var requiredDays = duration;
+      if (item['required_days'] is num) {
+        requiredDays = (item['required_days'] as num).toInt();
+      } else if (item['requirements'] is List && (item['requirements'] as List).isNotEmpty) {
+        final firstReq = (item['requirements'] as List).first;
+        if (firstReq is Map && firstReq['target'] is num) {
+          requiredDays = (firstReq['target'] as num).toInt();
+        }
+      }
+      final rewards = item['rewards'] is Map ? item['rewards'] as Map : const <String, dynamic>{};
+      final cat = (item['category'] ?? '').toString();
+      final title = (item['title_en'] ?? item['title'] ?? '').toString();
+      final desc = (item['description_en'] ?? item['description'] ?? '').toString();
+      out.add(<String, dynamic>{
+        'id': item['id'],
+        'title_en': title,
+        'title_ar': (item['title_ar'] ?? title).toString(),
+        'description_en': desc,
+        'description_ar': (item['description_ar'] ?? desc).toString(),
+        'duration_days': duration,
+        'required_days': requiredDays,
+        'start_rule': (item['start_rule'] ?? 'anytime').toString(),
+        'featured': item['featured'] ?? (i < 2),
+        'xp_reward': item['xp_reward'] is num
+            ? (item['xp_reward'] as num).toInt()
+            : (rewards['xp'] is num ? (rewards['xp'] as num).toInt() : 0),
+        'coin_reward': item['coin_reward'] is num
+            ? (item['coin_reward'] as num).toInt()
+            : (rewards['coins'] is num ? (rewards['coins'] as num).toInt() : 0),
+        'reward_item_id': item['reward_item_id'],
+        'icon': (item['icon'] ?? iconByCat[cat] ?? 'calendar-days').toString(),
+        'color': (item['color'] ?? colorByCat[cat] ?? '#22C55E').toString(),
+      });
+    }
+    return out;
   }
 
   /// Writes the current state to disk. Calls are queued so writes never overlap.
@@ -518,7 +633,7 @@ class AppStore {
   // ------------------------------------------------------------------ read: events
   List<Json> events() => _cat('events').map((e) => Json.from(e)).toList();
 
-  Json? event(int id) {
+  Json? event(Object id) {
     final e = _first(_cat('events'), (e) => e['id'] == id);
     return e == null ? null : Json.from(e);
   }
@@ -535,7 +650,7 @@ class AppStore {
     }
   }
 
-  Json? _latestPart(int eventId) {
+  Json? _latestPart(Object eventId) {
     Json? out;
     for (final p in _rows('event_participation')) {
       if (p['event_id'] == eventId) out = p;
@@ -545,7 +660,7 @@ class AppStore {
 
   /// Participation of the user in an event with live progress and status
   /// (upcoming / active / completed / ended), or null when never joined.
-  Json? participation(int eventId) {
+  Json? participation(Object eventId) {
     final p = _latestPart(eventId);
     final ev = event(eventId);
     if (p == null || ev == null) return null;
@@ -584,7 +699,7 @@ class AppStore {
   List<Json> activeParticipations() {
     final out = <Json>[];
     for (final ev in _cat('events')) {
-      final p = participation(ev['id'] as int);
+      final p = participation(ev['id'] as Object);
       if (p == null) continue;
       final s = p['status'];
       if (s == 'upcoming' || s == 'active' || (s == 'completed' && p['claimed'] != true)) out.add(p);
@@ -596,7 +711,7 @@ class AppStore {
   List<Json> eventHistory() {
     final out = <Json>[];
     for (final row in _rows('event_participation').reversed) {
-      final id = row['event_id'] as int;
+      final id = row['event_id'] as Object;
       final ev = event(id);
       if (ev == null) continue;
       final start = parseDate(row['start'] as String);
@@ -843,6 +958,15 @@ class AppStore {
     await save();
   }
 
+  /// Changes a recorded day's status between 'success' and 'fail'.
+  Future<void> setDayStatus(String date, String status) async {
+    if (status != 'success' && status != 'fail') throw const AppError('err_not_found');
+    final r = _first(_rows('days'), (e) => e['date'] == date);
+    if (r == null) throw const AppError('err_not_found');
+    r['status'] = status;
+    await save();
+  }
+
   // ------------------------------------------------------------------ actions: challenges
   /// Logs progress. Daily challenges take an [amount]; weekly and monthly ones count one step per day.
   Future<Json> logChallenge(Object id, {int amount = 1}) async {
@@ -917,7 +1041,7 @@ class AppStore {
   }
 
   // ------------------------------------------------------------------ actions: events
-  Future<void> joinEvent(int id) async {
+  Future<void> joinEvent(Object id) async {
     final ev = event(id);
     if (ev == null) throw const AppError('err_not_found');
     final cur = participation(id);
@@ -940,7 +1064,7 @@ class AppStore {
     await save();
   }
 
-  Future<Json> claimEvent(int id) async {
+  Future<Json> claimEvent(Object id) async {
     final p = participation(id);
     if (p == null || p['status'] != 'completed') throw const AppError('err_not_reached');
     if (p['claimed'] == true) throw const AppError('err_claimed');
@@ -1044,6 +1168,25 @@ class AppStore {
       _d = previous;
       throw const AppError('err_bad_backup');
     }
+    await save();
+  }
+
+  /// Resets progress (streak, XP, level, challenges, events, achievements) while keeping coins, inventory, and profile.
+  Future<void> resetProgress() async {
+    final prof = _d['profile'] as Json;
+    prof['xp'] = 0;
+    prof['level'] = 1;
+    for (final k in const [
+      'days',
+      'challenge_progress',
+      'event_participation',
+      'user_achievements',
+      'xp_transactions',
+      'notifications',
+    ]) {
+      _d[k] = <Json>[];
+    }
+    _unlocked.clear();
     await save();
   }
 

@@ -37,7 +37,7 @@ class _EventCard extends ConsumerWidget {
     final color = _evColor(ev);
     final p = part;
     return Surface(
-      onTap: () => push(context, EventDetailScreen(eventId: ev['id'] as int)),
+      onTap: () => push(context, EventDetailScreen(eventId: ev['id'] as Object)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           IconTile(icon: luIcon(ev['icon']?.toString()), color: color, bg: color.withOpacity(.14), size: 52),
@@ -131,7 +131,7 @@ class EventsScreen extends ConsumerWidget {
 // ============================================================================ details
 class EventDetailScreen extends ConsumerWidget {
   const EventDetailScreen({super.key, required this.eventId});
-  final int eventId;
+  final Object eventId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -270,7 +270,7 @@ class EventHistoryScreen extends ConsumerWidget {
                 final ev = h['event'] as Json;
                 final ok = h['completed'] == true;
                 return Surface(
-                  onTap: () => push(context, EventDetailScreen(eventId: ev['id'] as int)),
+                  onTap: () => push(context, EventDetailScreen(eventId: ev['id'] as Object)),
                   child: Row(children: [
                     IconTile(icon: ok ? Lu.circleCheck : Lu.x, color: ok ? c.greenDeep : c.red, bg: ok ? c.greenSoft : c.redSoft, size: 46),
                     const SizedBox(width: 12),

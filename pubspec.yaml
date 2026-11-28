@@ -23,6 +23,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/catalog.json
+    - lib/data/Challenges.json
+    - lib/data/Events.json
     - assets/logo/
     - assets/images/avatars/free/
     - assets/images/ranks/

@@ -319,6 +319,22 @@ class _CalendarState extends ConsumerState<CalendarScreen> {
     }
   }
 
+  Future<void> _toggleDayStatus(String date, String currentStatus) async {
+    final t = ref.read(trProvider);
+    final nextStatus = currentStatus == 'success' ? 'fail' : 'success';
+    final ok = await confirm(
+      context,
+      ref,
+      title: t('change_day_status'),
+      message: nextStatus == 'fail' ? t('change_to_fail_confirm') : t('change_to_success_confirm'),
+      yes: t('yes'),
+      danger: nextStatus == 'fail',
+    );
+    if (!ok || !mounted) return;
+    final store = ref.read(storeProvider);
+    await runAction(context, ref, () => store.setDayStatus(date, nextStatus), showReward: false);
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.watch(revProvider);
@@ -432,7 +448,14 @@ class _CalendarState extends ConsumerState<CalendarScreen> {
         Surface(
           child: Row(children: [
             Expanded(child: Text(longDate(t, selDate), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
-            Pill(label: statusText, icon: statusIcon, color: statusColor, bg: statusBg),
+            if (rec != null)
+              InkWell(
+                borderRadius: BorderRadius.circular(999),
+                onTap: () => _toggleDayStatus(_selected, (rec['status'] ?? 'fail').toString()),
+                child: Pill(label: statusText, icon: statusIcon, color: statusColor, bg: statusBg),
+              )
+            else
+              Pill(label: statusText, icon: statusIcon, color: statusColor, bg: statusBg),
           ]),
         ),
         const SizedBox(height: 12),

@@ -183,6 +183,19 @@ class PrivacyScreen extends ConsumerWidget {
     }
   }
 
+  Future<void> _resetProgress(BuildContext context, WidgetRef ref) async {
+    final t = ref.read(trProvider);
+    final ok = await confirm(context, ref, title: t('reset_progress'), message: t('reset_progress_confirm'), yes: t('reset_progress'), danger: true);
+    if (!ok || !context.mounted) return;
+    try {
+      await ref.read(storeProvider).resetProgress();
+      refreshAll(ref);
+      if (context.mounted) snack(context, t('reset_progress_done'));
+    } catch (e) {
+      if (context.mounted) snack(context, localizedError(t, e));
+    }
+  }
+
   Future<void> _wipe(BuildContext context, WidgetRef ref) async {
     final t = ref.read(trProvider);
     final ok = await confirm(context, ref, title: t('delete_all_data'), message: t('delete_all_confirm'), yes: t('delete'), danger: true);
@@ -224,6 +237,11 @@ class PrivacyScreen extends ConsumerWidget {
         _group(context, [
           ListTile(leading: const Icon(Lu.upload), title: Text(t('export_data')), onTap: () => _export(context, ref)),
           ListTile(leading: const Icon(Lu.download), title: Text(t('import_backup')), onTap: () => _import(context, ref)),
+          ListTile(
+            leading: const Icon(Lu.rotateCcw, color: Color(0xFFD97706)),
+            title: Text(t('reset_progress'), style: const TextStyle(color: Color(0xFFD97706), fontWeight: FontWeight.w600)),
+            onTap: () => _resetProgress(context, ref),
+          ),
           ListTile(
             leading: Icon(Lu.trash2, color: c.red),
             title: Text(t('delete_all_data'), style: TextStyle(color: c.red, fontWeight: FontWeight.w600)),

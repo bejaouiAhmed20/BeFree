@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../core/actions.dart';
 import '../core/lu.dart';
 import '../core/theme.dart';
 import '../core/util.dart';
@@ -48,7 +49,7 @@ class HomeScreen extends ConsumerWidget {
       part = active.first;
       eventCard = part['event'] as Json;
     } else {
-      final feat = store.events().where((e) => e['featured'] == true && store.participation(e['id'] as int) == null).toList();
+      final feat = store.events().where((e) => e['featured'] == true && store.participation(e['id'] as Object) == null).toList();
       if (feat.isNotEmpty) eventCard = feat.first;
     }
 
@@ -101,15 +102,37 @@ class HomeScreen extends ConsumerWidget {
               const SizedBox(height: 18),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 for (var i = 0; i < 7; i++)
-                  Column(children: [
-                    Text(weekdayLetter(t, i + 1), style: TextStyle(fontSize: 12, color: i == today.weekday - 1 ? c.text : c.text2, fontWeight: i == today.weekday - 1 ? FontWeight.w800 : FontWeight.w500)),
-                    const SizedBox(height: 6),
-                    StatusCircle(
-                      size: 32,
-                      status: days[dateStr(addDays(monday, i))]?['status'] as String?,
-                      isToday: i == today.weekday - 1,
-                    ),
-                  ]),
+                  Builder(builder: (context) {
+                    final ds = dateStr(addDays(monday, i));
+                    final st = days[ds]?['status'] as String?;
+                    return GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: st == null
+                          ? null
+                          : () async {
+                              final nextStatus = st == 'success' ? 'fail' : 'success';
+                              final ok = await confirm(
+                                context,
+                                ref,
+                                title: t('change_day_status'),
+                                message: nextStatus == 'fail' ? t('change_to_fail_confirm') : t('change_to_success_confirm'),
+                                yes: t('yes'),
+                                danger: nextStatus == 'fail',
+                              );
+                              if (!ok || !context.mounted) return;
+                              await runAction(context, ref, () => store.setDayStatus(ds, nextStatus), showReward: false);
+                            },
+                      child: Column(children: [
+                        Text(weekdayLetter(t, i + 1), style: TextStyle(fontSize: 12, color: i == today.weekday - 1 ? c.text : c.text2, fontWeight: i == today.weekday - 1 ? FontWeight.w800 : FontWeight.w500)),
+                        const SizedBox(height: 6),
+                        StatusCircle(
+                          size: 32,
+                          status: st,
+                          isToday: i == today.weekday - 1,
+                        ),
+                      ]),
+                    );
+                  }),
               ]),
               const SizedBox(height: 10),
               Align(
@@ -203,7 +226,7 @@ class HomeScreen extends ConsumerWidget {
           if (eventCard != null) ...[
             SectionHeader(t('event_reminder')),
             Surface(
-              onTap: () => push(context, EventDetailScreen(eventId: eventCard!['id'] as int)),
+              onTap: () => push(context, EventDetailScreen(eventId: eventCard!['id'] as Object)),
               child: Row(children: [
                 IconTile(icon: luIcon(eventCard['icon']?.toString()), color: hexColor((eventCard['color'] ?? '#22C55E').toString()), size: 52),
                 const SizedBox(width: 14),
