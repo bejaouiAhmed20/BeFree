@@ -4,6 +4,7 @@ import '../data/store.dart';
 class Settings {
   const Settings({
     this.dark = false,
+    this.themeColor = 'green',
     this.lang = 'en',
     this.animations = true,
     this.reducedMotion = false,
@@ -15,6 +16,7 @@ class Settings {
   });
 
   final bool dark;
+  final String themeColor;
   final String lang;
   final bool animations;
   final bool reducedMotion;
@@ -26,6 +28,7 @@ class Settings {
 
   Settings copyWith({
     bool? dark,
+    String? themeColor,
     String? lang,
     bool? animations,
     bool? reducedMotion,
@@ -37,6 +40,7 @@ class Settings {
   }) =>
       Settings(
         dark: dark ?? this.dark,
+        themeColor: themeColor ?? this.themeColor,
         lang: lang ?? this.lang,
         animations: animations ?? this.animations,
         reducedMotion: reducedMotion ?? this.reducedMotion,
@@ -51,6 +55,7 @@ class Settings {
 
   Map<String, dynamic> toRow() => <String, dynamic>{
         'dark': dark,
+        'theme_color': themeColor,
         'language': lang,
         'animations': animations,
         'reduced_motion': reducedMotion,
@@ -66,8 +71,10 @@ class Settings {
   static Settings fromRow(Map<String, dynamic> r) {
     const d = Settings();
     final lang = r['language'];
+    final color = r['theme_color'];
     return Settings(
       dark: _b(r['dark'], d.dark),
+      themeColor: color is String && color.isNotEmpty ? color : d.themeColor,
       lang: (lang == 'ar' || lang == 'en') ? lang as String : d.lang,
       animations: _b(r['animations'], d.animations),
       reducedMotion: _b(r['reduced_motion'], d.reducedMotion),

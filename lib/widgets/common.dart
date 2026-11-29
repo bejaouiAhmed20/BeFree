@@ -44,7 +44,7 @@ class StatusCircle extends StatelessWidget {
     Color fill;
     Border? border;
     if (status == 'success') {
-      fill = c.green;
+      fill = const Color(0xFF22C55E);
       inner = Icon(Lu.check, size: size * .55, color: Colors.white);
     } else if (status == 'fail') {
       fill = c.red;

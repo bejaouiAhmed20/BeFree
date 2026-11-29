@@ -28,7 +28,7 @@ class BeFreeApp extends ConsumerWidget {
     return MaterialApp(
       title: 'BeFree',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(dark: s.dark, lang: s.lang),
+      theme: buildTheme(dark: s.dark, lang: s.lang, colorKey: s.themeColor),
       locale: Locale(s.lang),
       supportedLocales: const [Locale('en'), Locale('ar')],
       localizationsDelegates: const [

@@ -385,8 +385,8 @@ class _CalendarState extends ConsumerState<CalendarScreen> {
         Row(children: [
           Expanded(
             child: Row(children: [
-              Text('${monthName(t, _month.month)} ${_month.year}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-              if (isThisMonth) ...[const SizedBox(width: 10), Pill(label: t('today'), color: c.greenDeep, bg: c.greenSoft)],
+              Text('${monthName(t, _month.month).substring(0, 3)} ${_month.year}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+              if (isThisMonth) ...[const SizedBox(width: 6), Pill(label: t('today'), color: c.greenDeep, bg: c.greenSoft)],
             ]),
           ),
           IconButton(onPressed: () => _shift(-1), icon: Icon(Directionality.of(context) == TextDirection.rtl ? Lu.chevronRight : Lu.chevronLeft)),

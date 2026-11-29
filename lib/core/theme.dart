@@ -55,17 +55,106 @@ class BF extends ThemeExtension<BF> {
   static BF of(BuildContext context) => Theme.of(context).extension<BF>() ?? light;
 
   @override
-  BF copyWith() => this;
+  BF copyWith({
+    Color? green,
+    Color? greenDeep,
+    Color? greenSoft,
+  }) =>
+      BF(
+        bg: bg,
+        soft: soft,
+        text: text,
+        text2: text2,
+        border: border,
+        green: green ?? this.green,
+        greenDeep: greenDeep ?? this.greenDeep,
+        greenSoft: greenSoft ?? this.greenSoft,
+        red: red,
+        redSoft: redSoft,
+      );
 
   @override
   BF lerp(ThemeExtension<BF>? other, double t) => this;
 }
 
+class ThemeAccent {
+  const ThemeAccent({
+    required this.swatch,
+    required this.light,
+    required this.lightDeep,
+    required this.lightSoft,
+    required this.dark,
+    required this.darkDeep,
+    required this.darkSoft,
+  });
+  final Color swatch;
+  final Color light;
+  final Color lightDeep;
+  final Color lightSoft;
+  final Color dark;
+  final Color darkDeep;
+  final Color darkSoft;
+}
+
+const themeAccents = <String, ThemeAccent>{
+  'green': ThemeAccent(
+    swatch: Color(0xFF22C55E),
+    light: Color(0xFF22C55E),
+    lightDeep: Color(0xFF15803D),
+    lightSoft: Color(0xFFDCFCE7),
+    dark: Color(0xFF22C55E),
+    darkDeep: Color(0xFF16A34A),
+    darkSoft: Color(0xFF123222),
+  ),
+  'blue': ThemeAccent(
+    swatch: Color(0xFF3B82F6),
+    light: Color(0xFF3B82F6),
+    lightDeep: Color(0xFF1D4ED8),
+    lightSoft: Color(0xFFDBEAFE),
+    dark: Color(0xFF3B82F6),
+    darkDeep: Color(0xFF2563EB),
+    darkSoft: Color(0xFF172554),
+  ),
+  'red': ThemeAccent(
+    swatch: Color(0xFFEF4444),
+    light: Color(0xFFEF4444),
+    lightDeep: Color(0xFFB91C1C),
+    lightSoft: Color(0xFFFEE2E2),
+    dark: Color(0xFFEF4444),
+    darkDeep: Color(0xFFDC2626),
+    darkSoft: Color(0xFF450A0A),
+  ),
+  'purple': ThemeAccent(
+    swatch: Color(0xFFA855F7),
+    light: Color(0xFFA855F7),
+    lightDeep: Color(0xFF7E22CE),
+    lightSoft: Color(0xFFF3E8FF),
+    dark: Color(0xFFA855F7),
+    darkDeep: Color(0xFF9333EA),
+    darkSoft: Color(0xFF2E1065),
+  ),
+  'yellow': ThemeAccent(
+    swatch: Color(0xFFF59E0B),
+    light: Color(0xFFF59E0B),
+    lightDeep: Color(0xFFB45309),
+    lightSoft: Color(0xFFFEF3C7),
+    dark: Color(0xFFF59E0B),
+    darkDeep: Color(0xFFD97706),
+    darkSoft: Color(0xFF451A03),
+  ),
+};
+
 /// Corner radius used by cards and buttons (spec: 18-24).
 const double kRadius = 20;
 
-ThemeData buildTheme({required bool dark, required String lang}) {
-  final c = dark ? BF.dark : BF.light;
+ThemeData buildTheme({required bool dark, required String lang, String colorKey = 'green'}) {
+  final accent = themeAccents[colorKey] ?? themeAccents['green']!;
+  final baseTokens = dark ? BF.dark : BF.light;
+  final c = baseTokens.copyWith(
+    green: dark ? accent.dark : accent.light,
+    greenDeep: dark ? accent.darkDeep : accent.lightDeep,
+    greenSoft: dark ? accent.darkSoft : accent.lightSoft,
+  );
   final scheme = ColorScheme.fromSeed(
     seedColor: c.green,
     brightness: dark ? Brightness.dark : Brightness.light,

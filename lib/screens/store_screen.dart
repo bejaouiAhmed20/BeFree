@@ -40,23 +40,26 @@ class _ItemCard extends ConsumerWidget {
     return SizedBox(
       width: width,
       child: Surface(
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(8),
         onTap: () => push(context, ItemDetailScreen(itemId: item['id'] as int)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Container(
-            height: 92,
-            decoration: BoxDecoration(color: c.soft, borderRadius: BorderRadius.circular(16)),
-            padding: const EdgeInsets.all(8),
-            child: ItemPreview(item: item, height: 76),
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(color: c.soft, borderRadius: BorderRadius.circular(14)),
+              padding: const EdgeInsets.all(6),
+              child: ItemPreview(item: item, height: 60),
+            ),
           ),
-          const SizedBox(height: 10),
-          Text(loc(item, 'name', lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          Text(loc(item, 'name', lang), maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
           const SizedBox(height: 2),
-          Text(t('rarity_${item['rarity']}'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: rarityColor(item['rarity'].toString()))),
-          const SizedBox(height: 8),
+          Text(t('rarity_${item['rarity']}'),
+              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: rarityColor(item['rarity'].toString()))),
+          const SizedBox(height: 4),
           owned
-              ? Row(children: [Icon(Lu.check, size: 15, color: c.greenDeep), const SizedBox(width: 4), Text(t('owned'), style: TextStyle(color: c.greenDeep, fontWeight: FontWeight.w700, fontSize: 13))])
-              : Row(children: [const Icon(Lu.coins, size: 15, color: Color(0xFFB45309)), const SizedBox(width: 4), Text(fmt(item['price'] as num), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13))]),
+              ? Row(children: [Icon(Lu.check, size: 13, color: c.greenDeep), const SizedBox(width: 3), Text(t('owned'), style: TextStyle(color: c.greenDeep, fontWeight: FontWeight.w700, fontSize: 11))])
+              : Row(children: [const Icon(Lu.coins, size: 13, color: Color(0xFFB45309)), const SizedBox(width: 3), Text(fmt(item['price'] as num), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 11))]),
         ]),
       ),
     );
@@ -166,9 +169,9 @@ class _StoreState extends ConsumerState<StoreScreen> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               crossAxisCount: 2,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: .82,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 0.72,
               children: [for (final x in list) _ItemCard(item: x, owned: owned.contains(x['id']))],
             ),
           ],

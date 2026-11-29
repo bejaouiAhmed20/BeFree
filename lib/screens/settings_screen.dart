@@ -28,6 +28,19 @@ Widget _group(BuildContext context, List<Widget> children) {
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
+  Future<void> _resetProgress(BuildContext context, WidgetRef ref) async {
+    final t = ref.read(trProvider);
+    final ok = await confirm(context, ref, title: t('reset_progress'), message: t('reset_progress_confirm'), yes: t('reset_progress'), danger: true);
+    if (!ok || !context.mounted) return;
+    try {
+      await ref.read(storeProvider).resetProgress();
+      refreshAll(ref);
+      if (context.mounted) snack(context, t('reset_progress_done'));
+    } catch (e) {
+      if (context.mounted) snack(context, localizedError(t, e));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(revProvider);
@@ -63,11 +76,41 @@ class SettingsScreen extends ConsumerWidget {
             isThreeLine: true,
           ),
           ListTile(leading: const Icon(Lu.pencil), title: Text(t('edit_profile')), trailing: Icon(chevron(context)), onTap: () => push(context, const EditProfileScreen())),
+          ListTile(
+            leading: const Icon(Lu.rotateCcw, color: Color(0xFFD97706)),
+            title: Text(t('reset_progress'), style: const TextStyle(color: Color(0xFFD97706), fontWeight: FontWeight.w600)),
+            onTap: () => _resetProgress(context, ref),
+          ),
         ]),
         SectionHeader(t('appearance')),
         Surface(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SegTabs(labels: [t('light'), t('dark')], index: s.dark ? 1 : 0, onChanged: (i) => n.update(s.copyWith(dark: i == 1))),
+            const SizedBox(height: 14),
+            Text(t('theme_color'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.text2)),
+            const SizedBox(height: 10),
+            Wrap(spacing: 12, runSpacing: 10, children: [
+              for (final entry in themeAccents.entries)
+                GestureDetector(
+                  onTap: () => n.update(s.copyWith(themeColor: entry.key)),
+                  child: Container(
+                    width: 38,
+                    height: 38,
+                    decoration: BoxDecoration(
+                      color: entry.value.swatch,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: s.themeColor == entry.key ? c.text : Colors.transparent,
+                        width: 2.5,
+                      ),
+                    ),
+                    child: s.themeColor == entry.key
+                        ? const Icon(Lu.check, size: 18, color: Colors.white)
+                        : null,
+                  ),
+                ),
+            ]),
+            const SizedBox(height: 6),
             SwitchListTile(contentPadding: EdgeInsets.zero, value: s.animations, onChanged: (v) => n.update(s.copyWith(animations: v)), title: Text(t('animations'))),
             SwitchListTile(contentPadding: EdgeInsets.zero, value: s.reducedMotion, onChanged: (v) => n.update(s.copyWith(reducedMotion: v)), title: Text(t('reduced_motion'))),
           ]),
